@@ -43,6 +43,16 @@ export default function Home() {
     apiRoot.load(rootUid);
   }, [rootUid]);
 
+  async function apiUpdateTime() {
+    const audio = refAudio.current;
+    if (audio === null) return;
+    await api.updateTime(
+      audio.dataset.root_uid!,
+      audio.dataset.play_uid!,
+      audio.ended ? null : Math.floor(audio.currentTime * 1000),
+    );
+  }
+
   useEffect(() => {
     if (refAudio.current === null) return;
     if (state.selected === null) return;
@@ -51,11 +61,19 @@ export default function Home() {
 
   function onHomeItemClick(item: HomeItem) {
     if (item.stack[0].uid === rootUid) return;
+    apiUpdateTime();
     setState((state) => ({ ...state, selected: item }));
   }
 
   function onBottomTitleClick() {
     setState((state) => ({ ...state, showRoot: !state.showRoot }));
+  }
+
+  function onAudioPause() {
+    apiUpdateTime();
+  }
+  function onAudioEnded() {
+    apiUpdateTime();
   }
 
   function uiList(label: string, list: HomeItem[]) {
@@ -103,10 +121,13 @@ export default function Home() {
           </div>
           <audio
             key={playUid}
-            data-uid={playUid}
+            data-root_uid={rootUid}
+            data-play_uid={playUid}
             controls
             src={`/media/${playUid}.mp3`}
             ref={refAudio}
+            onPause={onAudioPause}
+            onEnded={onAudioEnded}
           />
         </div>
       )}

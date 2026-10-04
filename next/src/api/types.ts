@@ -85,6 +85,13 @@ const _api_methods = {
   async home(): Promise<HomeItem[]> {
     return null!;
   },
+  async updateTime(
+    rootUid: Uid,
+    playUid: Uid,
+    time: number | null,
+  ): Promise<null> {
+    return null!;
+  },
 };
 export type IApiMethods = typeof _api_methods;
 export const API_METHOD_NAMES = Object
