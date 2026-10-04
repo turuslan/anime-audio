@@ -1,0 +1,6 @@
+html {
+  overscroll-behavior: none;
+}
+body {
+  margin: 0;
+}

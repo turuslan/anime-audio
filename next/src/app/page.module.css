@@ -1,2 +1,36 @@
 .page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.homeLists {
+  overflow: scroll;
+  flex-shrink: 1;
+  flex-grow: 1;
+  padding: 0.5em;
+}
+.homeList {
+  margin-bottom: 1em;
+}
+.homeListTitle {
+  font-size: larger;
+  margin-bottom: 0.1em;
+}
+.homeListItems {
+  padding-left: 1em;
+}
+.homeListItem {
+  cursor: pointer;
+  border-bottom: 1px solid #e0e0e0;
+}
+.homeListItem:first-of-type {
+  border-top: 1px solid #e0e0e0;
+}
+.bottom {
+  padding: 0.5em;
+  border-top: 1px solid #000000;
+}
+.bottomTitle {
+  cursor: pointer;
+  margin-bottom: 0.5em;
 }
