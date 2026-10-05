@@ -9,14 +9,18 @@ import {
   homeItemListening,
   homeItemNew,
   mapNull,
+  mediaRootAdvance,
+  mediaRootHome,
+  Uid,
 } from "@/api/types";
 
 export default function Home() {
   const api = useApi();
   const [state, setState] = useState<{
     selected: HomeItem | null;
+    autoplay: boolean;
     showRoot: boolean;
-  }>({ selected: null, showRoot: false });
+  }>({ selected: null, autoplay: false, showRoot: false });
   const refAudio = useRef<HTMLAudioElement>(null);
   const rootUid = mapNull((item) => item.stack[0].uid, state.selected);
   const playUid = mapNull((item) => arrayLast(item.stack)!.uid, state.selected);
@@ -38,42 +42,67 @@ export default function Home() {
   }, [rootUid, listListening, listNew, listCompleted]);
 
   const apiRoot = useApiGet(api, "mediaRoot");
+  const root = apiRoot.v.or(null);
   useEffect(() => {
     if (rootUid === null) return;
     apiRoot.load(rootUid);
   }, [rootUid]);
 
-  async function apiUpdateTime() {
-    const audio = refAudio.current;
+  const refTimeKey = useRef<string>(null);
+  function shouldUpdateTime(playUid: Uid, time: number | null) {
+    const key = `${playUid}:${time}`;
+    if (refTimeKey.current === key) return false;
+    refTimeKey.current = key;
+    return true;
+  }
+  function updateTime() {
+    const audio = refAudio.current!;
     if (audio === null) return;
-    await api.updateTime(
-      audio.dataset.root_uid!,
-      audio.dataset.play_uid!,
-      audio.ended ? null : Math.floor(audio.currentTime * 1000),
-    );
+    if (playUid === null) return;
+    const timeAudio = Math.floor(audio.currentTime * 1000);
+    const timeNull = audio.ended ? null : timeAudio;
+    if (!shouldUpdateTime(playUid!, timeNull)) return;
+    api.updateTime(rootUid!, playUid!, timeNull);
+    let selected2: HomeItem = {
+      ...state.selected!,
+      time: timeAudio,
+      lastListenTime: Date.now(),
+    };
+    if (audio.ended && root !== null) {
+      if (root.item.uid !== rootUid) throw new Error();
+      const root2 = mediaRootAdvance({ ...root, lastItemTime: null });
+      selected2 = mediaRootHome(root2);
+      selected2.completed = root2.lastItemTime === null;
+      apiRoot.set(root2);
+    }
+    setState((state) => ({
+      ...state,
+      selected: selected2.completed ? null : selected2,
+      autoplay: true,
+    }));
+    const home2 = [...apiHome.v.v];
+    const i = home2.findIndex((item) => item.stack[0].uid === rootUid);
+    if (i !== -1) {
+      home2[i] = selected2;
+      apiHome.set(home2);
+    }
   }
 
   useEffect(() => {
     if (refAudio.current === null) return;
     if (state.selected === null) return;
     refAudio.current.currentTime = state.selected.time / 1000;
+    shouldUpdateTime(playUid!, state.selected.time);
   }, [refAudio.current, playUid]);
 
   function onHomeItemClick(item: HomeItem) {
     if (item.stack[0].uid === rootUid) return;
-    apiUpdateTime();
-    setState((state) => ({ ...state, selected: item }));
+    updateTime();
+    setState((state) => ({ ...state, selected: item, autoplay: false }));
   }
 
   function onBottomTitleClick() {
     setState((state) => ({ ...state, showRoot: !state.showRoot }));
-  }
-
-  function onAudioPause() {
-    apiUpdateTime();
-  }
-  function onAudioEnded() {
-    apiUpdateTime();
   }
 
   function uiList(label: string, list: HomeItem[]) {
@@ -101,7 +130,6 @@ export default function Home() {
   }
   if (apiHome.v.pending) return <div>loading home...</div>;
   if (apiHome.v.error) return <div>error loading home</div>;
-  const root = apiRoot.v.or(null);
   return (
     <div className={styles.page}>
       <div className={styles.homeLists}>
@@ -121,13 +149,11 @@ export default function Home() {
           </div>
           <audio
             key={playUid}
-            data-root_uid={rootUid}
-            data-play_uid={playUid}
             controls
             src={`/media/${playUid}.mp3`}
             ref={refAudio}
-            onPause={onAudioPause}
-            onEnded={onAudioEnded}
+            autoPlay={state.autoplay}
+            onPause={() => updateTime()}
           />
         </div>
       )}
