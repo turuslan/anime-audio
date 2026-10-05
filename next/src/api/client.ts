@@ -1,6 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
 import { API_METHOD_NAMES, IApiMethods } from "./types";
 
+export const useEffectFix: typeof useEffect = (f, deps) => {
+  useEffect(() => {
+    const abort = new AbortController();
+    Promise.resolve().then(() => {
+      if (abort.signal.aborted) return;
+      const d = f();
+      if (d) {
+        if (abort.signal.aborted) {
+          d();
+        } else {
+          abort.signal.addEventListener("abort", d, { once: true });
+        }
+      }
+    });
+    return () => abort.abort();
+  }, deps);
+};
+
 type PromiseType<T> = T extends Promise<infer K> ? K : never;
 
 enum FutureState {
@@ -51,27 +69,18 @@ export function useApiGet<K extends keyof IApiMethods>(
   api: IApiMethods,
   method: K,
 ) {
+  type T = PromiseType<ReturnType<IApiMethods[K]>>;
   const [state, setState] = useState<
     {
       args: any[] | null;
-      v: Future<PromiseType<ReturnType<IApiMethods[K]>>>;
+      v: Future<T>;
     }
   >({ args: null, v: Future.pending() });
-  useEffect(() => {
-    const abort = new AbortController();
+  useEffectFix(() => {
     const { args } = state;
     if (args === null) return;
-    Promise.resolve().then(async () => {
-      let v: typeof state.v;
-      if (abort.signal.aborted) return;
-      try {
-        v = Future.as(await (api[method] as any)(...args));
-      } catch {
-        v = Future.error();
-      }
-      setState((state) => ({ ...state, v }));
-    });
-    return () => abort.abort();
+    (api[method] as any)(...args).then(Future.as).catch(Future.error)
+      .then((v: any) => setState((state) => ({ ...state, v })));
   }, [state.args]);
   function reload(...args: Parameters<IApiMethods[K]>) {
     setState((state) => ({ ...state, args, v: Future.pending() }));
@@ -86,6 +95,9 @@ export function useApiGet<K extends keyof IApiMethods>(
         reload(...args);
       }
       return this;
+    },
+    set(v: T) {
+      setState((state) => ({ ...state, v: Future.as(v) }));
     },
     v: state.v,
   };
