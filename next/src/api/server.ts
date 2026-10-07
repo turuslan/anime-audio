@@ -1,6 +1,7 @@
 import {
   arrayLast,
   IApiMethods,
+  MediaItem,
   mediaItemIter,
   MediaRoot,
   mediaRootAdvance,
@@ -9,43 +10,65 @@ import {
 } from "./types";
 
 import items_json from "../../items.json" with { type: "json" };
+import { DbMediaRoot, dbReady } from "@/db";
 
-const media_roots: MediaRoot[] = items_json.map((item) => ({
-  lastItemUid: null,
-  lastItemTime: null,
-  lastListenTime: null,
-  item,
-}));
-
-function findRoot(uid: Uid) {
-  return media_roots.find((root) => root.item.uid === uid) ?? null;
+function findRootItem(uid: Uid) {
+  return items_json.find((item) => item.uid === uid) ?? null;
+}
+function dbToMediaRoot(
+  item: MediaItem,
+  db_root: DbMediaRoot | null,
+): MediaRoot {
+  return {
+    lastItemUid: db_root?.lastItemUid ?? null,
+    lastItemTime: db_root?.lastItemTime ?? null,
+    lastListenTime: db_root?.lastListenTime ?? null,
+    item,
+  };
 }
 
 export const api: IApiMethods = {
-  async mediaRoots() {
-    return media_roots;
-  },
-  async mediaRoot(uid) {
-    return findRoot(uid);
+  async mediaRoot(rootUid) {
+    const item = findRootItem(rootUid);
+    if (item === null) return null;
+    return dbToMediaRoot(item, await (await dbReady()).mediaRoot(rootUid));
   },
   async home() {
-    return media_roots.map(mediaRootHome);
+    const db_roots = new Map(
+      (await (await dbReady()).mediaRoots())
+        .map((root) => [root.rootUid, root]),
+    );
+    return items_json
+      .map((item) => dbToMediaRoot(item, db_roots.get(item.uid) ?? null))
+      .map(mediaRootHome);
   },
-  async updateTime(rootUid, playUid, time) {
-    const root = findRoot(rootUid);
-    if (root === null) throw new Error();
-    const root_i = media_roots.indexOf(root);
-    if (playUid === root.lastItemUid && time === root.lastItemTime) return null;
-    const play = mediaItemIter(root.item).map(arrayLast)
-      .find((item) => item!.uid === playUid) ?? null;
+  async updateTime(rootUid, lastItemUid, lastItemTime) {
+    const lastListenTime = Date.now();
+    const root_item = findRootItem(rootUid);
+    if (root_item === null) throw new Error();
+    const db_root = await (await dbReady()).mediaRoot(rootUid);
+    if (
+      lastItemUid === db_root?.lastItemUid &&
+      lastItemTime === db_root?.lastItemTime
+    ) {
+      return;
+    }
+    const play = mediaItemIter(root_item).map(arrayLast)
+      .find((item) => item!.uid === lastItemUid) ?? null;
     if (play === null) throw new Error();
     if (play.children !== null) throw new Error();
-    media_roots[root_i] = mediaRootAdvance({
-      ...root,
-      lastItemUid: playUid,
-      lastItemTime: time,
-      lastListenTime: Date.now(),
+    const advanced = mediaRootAdvance({
+      ...dbToMediaRoot(root_item, db_root),
+      lastItemUid,
+      lastItemTime,
+      lastListenTime,
     });
-    return null;
+    await (await dbReady()).updateTime(
+      rootUid,
+      advanced.lastItemUid!,
+      advanced.lastItemTime,
+      lastListenTime,
+    );
+    return;
   },
 };

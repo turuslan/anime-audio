@@ -76,10 +76,7 @@ export function homeItemNew(item: HomeItem) {
 }
 
 const _api_methods = {
-  async mediaRoots(): Promise<MediaRoot[]> {
-    return null!;
-  },
-  async mediaRoot(uid: Uid): Promise<MediaRoot | null> {
+  async mediaRoot(rootUid: Uid): Promise<MediaRoot | null> {
     return null!;
   },
   async home(): Promise<HomeItem[]> {
@@ -89,7 +86,7 @@ const _api_methods = {
     rootUid: Uid,
     playUid: Uid,
     time: number | null,
-  ): Promise<null> {
+  ): Promise<void> {
     return null!;
   },
 };
