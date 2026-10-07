@@ -1,5 +1,5 @@
 .page {
-  height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -33,4 +33,7 @@
 .bottomTitle {
   cursor: pointer;
   margin-bottom: 0.5em;
+}
+.bottom > audio {
+  width: 100%;
 }
