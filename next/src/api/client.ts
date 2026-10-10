@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { API_METHOD_NAMES, IApiMethods } from "./types";
+import { fetchApi, IApiMethods } from "./types";
 
 export const useEffectFix: typeof useEffect = (f, deps) => {
   useEffect(() => {
@@ -103,22 +103,9 @@ export function useApiGet<K extends keyof IApiMethods>(
   };
 }
 
-function clientApi(): IApiMethods {
-  return Object.fromEntries(
-    API_METHOD_NAMES.map((name) => [name, async (...args: any[]) => {
-      const res = await fetch("/api", {
-        method: "POST",
-        body: JSON.stringify({ name, args }),
-      });
-      if (!res.ok) {
-        throw new Error(`${JSON.stringify({ name, args })} ${res.status}`);
-      }
-      const jres = await res.json();
-      return jres.result;
-    }]),
-  ) as any;
-}
-
 export function useApi() {
-  return useMemo(() => clientApi(), []);
+  return useMemo(
+    () => typeof location !== "undefined" ? fetchApi(location.href) : null!,
+    [],
+  );
 }

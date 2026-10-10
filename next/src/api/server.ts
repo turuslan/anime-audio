@@ -1,6 +1,8 @@
 import {
   arrayLast,
   IApiMethods,
+  IDbMediaRoot,
+  mapNull,
   MediaItem,
   mediaItemIter,
   MediaRoot,
@@ -25,6 +27,18 @@ function dbToMediaRoot(
     lastListenTime: db_root?.lastListenTime ?? null,
     item,
   };
+}
+
+async function syncTimeMerge(roots1: IDbMediaRoot[], roots2: IDbMediaRoot[]) {
+  const map1 = new Map(roots1.map((root) => [root.rootUid, root]));
+  const changes = roots2.filter((root2) =>
+    mapNull(
+      (root1) => root1.lastListenTime < root2.lastListenTime,
+      map1.get(root2.rootUid) ?? null,
+    ) ?? true
+  );
+  if (changes.length === 0) return;
+  await (await dbReady()).updateTime(changes);
 }
 
 export const api: IApiMethods = {
@@ -63,12 +77,17 @@ export const api: IApiMethods = {
       lastItemTime,
       lastListenTime,
     });
-    await (await dbReady()).updateTime(
+    await (await dbReady()).updateTime([{
       rootUid,
-      advanced.lastItemUid!,
-      advanced.lastItemTime,
+      lastItemUid: advanced.lastItemUid!,
+      lastItemTime: advanced.lastItemTime,
       lastListenTime,
-    );
+    }]);
     return;
+  },
+  async syncTime(roots2) {
+    const roots1 = await (await dbReady()).mediaRoots();
+    await syncTimeMerge(roots1, roots2);
+    return roots1;
   },
 };

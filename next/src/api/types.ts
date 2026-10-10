@@ -95,7 +95,27 @@ const _api_methods = {
   ): Promise<void> {
     return null!;
   },
+  async syncTime(roots: IDbMediaRoot[]): Promise<IDbMediaRoot[]> {
+    return null!;
+  },
 };
 export type IApiMethods = typeof _api_methods;
 export const API_METHOD_NAMES = Object
   .keys(_api_methods) as (keyof IApiMethods)[];
+
+export function fetchApi(base: string): IApiMethods {
+  const url = new URL("/api", base);
+  return Object.fromEntries(
+    API_METHOD_NAMES.map((name) => [name, async (...args: any[]) => {
+      const res = await fetch(url, {
+        method: "POST",
+        body: JSON.stringify({ name, args }),
+      });
+      if (!res.ok) {
+        throw new Error(`${JSON.stringify({ name, args })} ${res.status}`);
+      }
+      const jres = await res.json();
+      return jres.result;
+    }]),
+  ) as any;
+}

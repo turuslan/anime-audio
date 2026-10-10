@@ -45,17 +45,8 @@ class DbReady {
   async mediaRoot(rootUid: Uid): Promise<DbMediaRoot | null> {
     return await db.manager.findOne(DbMediaRoot, { where: { rootUid } });
   }
-  async updateTime(
-    rootUid: Uid,
-    lastItemUid: Uid,
-    lastItemTime: number | null,
-    lastListenTime: number,
-  ) {
-    await db.manager.upsert(DbMediaRoot, {
-      rootUid,
-      lastItemUid,
-      lastItemTime,
-      lastListenTime,
-    }, ["rootUid"]);
+  async updateTime(roots: IDbMediaRoot[]) {
+    if (roots.length === 0) return;
+    await db.manager.upsert(DbMediaRoot, roots, ["rootUid"]);
   }
 }
