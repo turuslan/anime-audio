@@ -27,6 +27,12 @@ export interface HomeItem {
   lastListenTime: number | null;
 }
 
+export interface IDbMediaRoot {
+  rootUid: Uid;
+  lastItemUid: Uid;
+  lastItemTime: number | null;
+  lastListenTime: number;
+}
 export interface MediaRoot {
   lastItemUid: Uid | null;
   lastItemTime: number | null;
