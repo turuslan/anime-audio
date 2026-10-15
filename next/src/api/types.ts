@@ -70,7 +70,7 @@ export function mediaRootHome(root: MediaRoot): HomeItem {
   return {
     stack,
     time: advanced.lastItemTime!,
-    completed: mediaRootCompleted(root),
+    completed,
     lastListenTime: root.lastListenTime,
   };
 }
