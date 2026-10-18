@@ -28,7 +28,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
-import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -207,7 +206,7 @@ fun UiHome(modifier: Modifier = Modifier) {
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
         val first = listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
         ?: listCompleted.value.firstOrNull()
-        first?.let { delay(1000); selected.value = it }
+        first?.let { selected.value = it }
     }
 
     Column(modifier = modifier) {
