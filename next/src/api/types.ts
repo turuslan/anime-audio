@@ -18,6 +18,7 @@ export interface MediaItem {
   uid: Uid;
   name: string;
   children: MediaItem[] | null;
+  size: number;
 }
 
 export interface HomeItem {

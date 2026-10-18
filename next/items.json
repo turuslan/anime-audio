@@ -10,74 +10,89 @@
           {
             "uid": "21dffab5-3343-4f75-9ac8-570ff1dbafef",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22754485
           },
           {
             "uid": "d1a28f2b-3cd9-4dba-a200-58a80f7dcfdd",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "a66e9fae-0c1e-4244-8782-488afb95fdde",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "0a04efa7-1001-467c-be1e-9000455d76bb",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "78013d3d-f4c3-4454-ac18-3e3acc14948d",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "70cf85d7-6e1f-4c39-90fd-4bf93c8309ca",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "708d9131-c6b8-4571-a569-8c702750dfcd",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "009b6d05-ef7d-4489-8e64-920e1f2b6414",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "0f86d30d-c538-43cd-95e9-d34097d2b7f8",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "76ddbe7f-e4cf-4fea-8b12-fd87a67c361a",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "a81bb4bd-6656-4748-b38b-de27ed5bce1b",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754533
           },
           {
             "uid": "1f866439-d2e9-4022-a436-b61b34844b1e",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "d0f70b20-60c9-4bf1-8d5e-77503ceecabf",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22770554
           }
-        ]
+        ],
+        "size": 295824686
       },
       {
         "uid": "7b2424f0-06c1-40e9-ab32-fadd665d061f",
         "name": "arrow of orion",
-        "children": null
+        "children": null,
+        "size": 79043928
       },
       {
         "uid": "d47e7d18-5193-4b22-bf2f-218a51550317",
@@ -86,64 +101,77 @@
           {
             "uid": "84408e5a-2767-4f25-b8df-508fa844789b",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22754431
           },
           {
             "uid": "e839628a-22ea-4eff-8c18-31cbc0a9229a",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "804ded0c-3f99-4cbd-85cd-b19e2a600983",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "7c751dba-cd50-4d50-9c48-c44684fdaba3",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "2ba0d244-6a31-4164-8bdd-9067420c0b4b",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "01e4199b-9ec9-4f78-b5a5-0b6b50878154",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "9296b349-f9ee-4878-a019-31b589e02bdf",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "a9bb3ab9-537e-4ba5-b85a-a3b6920d4588",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "cdd16124-35f3-404e-8225-772d91944ef9",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "1753ce93-6adc-4c59-ba4d-d1ab9c406e4d",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "a84b9009-105c-437f-8d95-ec9f91215dc6",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22738735
           },
           {
             "uid": "07be5e70-771c-48f1-89b5-c35745f3bbf7",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738736
           }
-        ]
+        ],
+        "size": 272927749
       },
       {
         "uid": "3474979f-4dd1-43d0-8a13-1794aac9de5f",
@@ -152,66 +180,80 @@
           {
             "uid": "16615ecb-6e4f-42e0-a3b9-103f00cb8ae9",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22752124
           },
           {
             "uid": "b8a06335-af2f-427b-b29e-7af1ef630597",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22738732
           },
           {
             "uid": "c494ab67-5dd2-45d0-9f5c-7fa053d1ded4",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22738732
           },
           {
             "uid": "a33b44b4-2739-4e5c-93d2-5b7c31a9751e",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754425
           },
           {
             "uid": "61ab55ac-d7c0-4a8b-9960-c6b4e15893e2",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22738681
           },
           {
             "uid": "b6c2440a-7c1c-4699-bbd1-a6096836f7eb",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22738801
           },
           {
             "uid": "1d146a5a-98f6-4c63-895d-3cd529988e95",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754476
           },
           {
             "uid": "a508eb37-d987-4b25-bded-27269396cc13",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22738784
           },
           {
             "uid": "8f83e6e0-36d4-4bc5-a2ca-841aeca59a81",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22738801
           },
           {
             "uid": "8b011c9e-3fd6-49be-a0cf-92b29e8f4f83",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754476
           },
           {
             "uid": "3b3ad47b-c0b5-4a7b-9bac-9ff3e80fe6e4",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22738853
           },
           {
             "uid": "2638b8e4-78be-48f8-bf67-8a216a91396b",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738683
           }
-        ]
+        ],
+        "size": 272925568
       }
-    ]
+    ],
+    "size": 920721931
   },
   {
     "uid": "cd4b8fa0-ffa3-4fdc-a065-888a8a90bb49",
@@ -224,64 +266,77 @@
           {
             "uid": "c3bf47f4-77d5-4f42-a23c-49c9fb47c118",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "168d822c-3524-4a56-b03e-a370a320db88",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "2ceffed7-6285-434c-ab53-57f0bdfc3b7d",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "f417cd31-582c-49a6-b06c-e9e9c75d0ecc",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "b9cb41ba-a2f6-4f3e-b583-5cd39f64602d",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "7aae42a8-af23-425e-9d6d-562d1e05febb",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "462411dd-45d8-410d-9b08-042a61d65c74",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "c7d1a537-a45c-4470-8929-e1951fe0e17a",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "cfe42ade-a038-4bea-a4c1-7dcfba3321bb",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22739139
           },
           {
             "uid": "200081f7-6517-4151-944f-6d72f319a498",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22258319
           },
           {
             "uid": "ec18d688-148a-4c84-8b2f-97b293fb88d0",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "c4fe095d-6b69-4906-bc12-3c1097a42ee5",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22739157
           }
-        ]
+        ],
+        "size": 272388830
       },
       {
         "uid": "1f8fc70c-5255-4b5a-9c48-ff20c2b9e3cf",
@@ -290,66 +345,80 @@
           {
             "uid": "7068b034-4260-4adc-81d8-c8f37ed4dca6",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "fb49659e-4efb-4837-867e-622f295a309a",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "5ce60b11-7aed-4406-b2d9-f79e19bb499b",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "52a84898-6263-40c4-a560-f86608e5bced",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22739138
           },
           {
             "uid": "de9dd889-ca75-40af-b1ee-16ee4cda7fc1",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22739189
           },
           {
             "uid": "9fc4919c-4375-4ea2-8287-0b9aef4b8fc3",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22739186
           },
           {
             "uid": "f26eb0f6-026b-4fd3-b3a7-0889f4c8e768",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "769bd4e6-15e3-4fb9-8118-d4e4b40be77e",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "0c7ba728-e397-42ae-b130-c14de41ed8a1",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "fb08b59f-9cf1-4ecf-a050-1b28b54a19c4",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "4f33302d-9503-4cae-90c2-2d511b3508b2",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22739135
           },
           {
             "uid": "9fc4ec0f-9432-49c1-9859-8352f1dd3be3",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738989
           }
-        ]
+        ],
+        "size": 272869582
       }
-    ]
+    ],
+    "size": 545258412
   },
   {
     "uid": "06305cbc-efb6-4168-9343-020b6fa27538",
@@ -362,66 +431,80 @@
           {
             "uid": "8b4e3e6b-1318-4090-a786-2ef464649a81",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22883180
           },
           {
             "uid": "814f7635-c801-4023-97f7-7dc1cf743c42",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22883180
           },
           {
             "uid": "510c225e-bd88-44cc-aee8-c31d357899b0",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22882796
           },
           {
             "uid": "cd1b71fd-f65a-4add-9666-a8cd4b51fb28",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22882412
           },
           {
             "uid": "50b96de7-a31e-4500-9ff1-c5bbb7211b88",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22883180
           },
           {
             "uid": "c7cae0d3-4ccb-4571-a0a1-4a71fd089d21",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22882796
           },
           {
             "uid": "2234fcbd-a06d-4c28-a354-80c252aeb78b",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22883180
           },
           {
             "uid": "b200cdea-b5db-4f2c-8f9d-d38b3b0f4293",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22881644
           },
           {
             "uid": "b44f7aa3-7af6-4f96-bb28-0e10596b784e",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22881644
           },
           {
             "uid": "7a3a639a-11bf-4b6d-b8ea-5ad9f85e55b7",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22883948
           },
           {
             "uid": "160f5fe2-daf6-42c8-8ae9-9b4f38a675d2",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22883948
           },
           {
             "uid": "a2f7fd61-8002-4265-9a80-903aa71a072d",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22882796
           }
-        ]
+        ],
+        "size": 274594704
       }
-    ]
+    ],
+    "size": 274594704
   },
   {
     "uid": "2ab6dd6c-4233-403a-8a2a-fd6f20de7e6c",
@@ -434,66 +517,80 @@
           {
             "uid": "8f9f90b2-4a41-444c-b64b-55b728787f66",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22738676
           },
           {
             "uid": "05f47d9f-4c4d-49f9-a837-099d5363b07a",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22738631
           },
           {
             "uid": "3573182f-9686-4154-8dfe-2a192792d6fc",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22738628
           },
           {
             "uid": "5b8a0ebd-7aaa-4932-b217-3abae791ac06",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "50e1c79a-d080-4cbc-a83a-2330e52257ae",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "1c8c6579-cc50-49b8-86e5-65f068e04b6b",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "ffdc84e3-679f-47b3-98ae-0bf39fa5ed18",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "057d1b2b-07c2-4b26-aa21-509d9059322c",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "9c86b3af-f639-4877-bc04-3bd63ae95832",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22738727
           },
           {
             "uid": "99e0889a-e560-4d9c-9bca-16db58eee699",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22738781
           },
           {
             "uid": "6055e4e8-d7b9-4bdd-be5a-7a8429286a38",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22738781
           },
           {
             "uid": "0fe0f882-f4bb-4398-a99b-baf795c2bc58",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738733
           }
-        ]
+        ],
+        "size": 272864592
       }
-    ]
+    ],
+    "size": 272864592
   },
   {
     "uid": "d3ac7cda-a240-4246-a230-ef548413aa5e",
@@ -506,126 +603,152 @@
           {
             "uid": "60f6d3d8-6643-435a-b994-1f3493861a43",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22719330
           },
           {
             "uid": "a31814c9-d74c-49c0-920d-d161beabe4a0",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22719748
           },
           {
             "uid": "9200ba7f-6e7f-4ec8-8830-da07d0d64ac5",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22720900
           },
           {
             "uid": "3abe45de-2e8e-4eb8-a751-6f810b4c03e6",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22720900
           },
           {
             "uid": "621b6e29-034e-4201-809e-26f16118cdf0",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22721083
           },
           {
             "uid": "c8220104-69a0-4679-b44d-4963b426f2bf",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22721919
           },
           {
             "uid": "d43eecb3-3edf-4128-a196-cbddb7258cff",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22722755
           },
           {
             "uid": "1544fce8-baa4-4f4f-bad9-f6781a3d1b85",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22721919
           },
           {
             "uid": "e1941308-01d3-4a48-b57f-f51c871934ca",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22721284
           },
           {
             "uid": "b48984b2-de6c-4321-8b41-c12e411d09a7",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22721919
           },
           {
             "uid": "25cbbc40-7462-48f1-a5ec-e05dcda7407c",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22720665
           },
           {
             "uid": "0610cc74-1181-499d-a197-f87780c30440",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22722755
           },
           {
             "uid": "b43f2f1f-c8c7-4101-b67c-ef3586421abc",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22720866
           },
           {
             "uid": "99ae3a2a-ff48-4bf3-9332-7550bde5eebc",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22721284
           },
           {
             "uid": "5037a393-841e-4399-b339-dd20c7b28b39",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22720516
           },
           {
             "uid": "ffb73439-693a-4332-91d6-9c3c95dbe485",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22722755
           },
           {
             "uid": "90f08910-5067-4e61-becd-15f32ab7e9e2",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22721919
           },
           {
             "uid": "1e129fe9-c7e4-4f8c-a2c5-83fa61253136",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22721919
           },
           {
             "uid": "bf81e3ba-0ac0-4c72-bcc3-cb05c172988b",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22722755
           },
           {
             "uid": "08317efd-29c6-430a-a25b-bb4c30e52e8a",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22721953
           },
           {
             "uid": "c284ab74-fd08-4896-8130-edc64321d7c1",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22724042
           },
           {
             "uid": "54c3778a-b90f-45b4-a273-5c3f4bb9e323",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22723207
           },
           {
             "uid": "34bac9bf-d37b-47f1-b9f1-5b9d649caa7b",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22721953
           },
           {
             "uid": "43d3563e-ac68-4fe4-a972-4fe64cfa0f40",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22962279
           }
-        ]
+        ],
+        "size": 545560625
       }
-    ]
+    ],
+    "size": 545560625
   },
   {
     "uid": "6f6ceb25-65dc-4772-8eff-4036730ecf89",
@@ -638,66 +761,80 @@
           {
             "uid": "bb6029fd-ee58-40fb-8216-726da50c15b5",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "f2033b2a-af3c-4196-be79-94bcdfdb549e",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22882008
           },
           {
             "uid": "7832a624-9875-4f10-8302-e1a9ad4080eb",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "974ac01f-292e-4ec5-b5e5-ef9eb0a4b89f",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "6dd4a635-cc0b-499c-87a3-f15cf0b60c7e",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22882008
           },
           {
             "uid": "70ea6580-4ee5-470d-b251-9dc420f957bc",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "67c50161-50fa-4aad-b179-11ac302f316a",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "4949ee31-e65d-4f2b-b012-605a2e2c29a1",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22880856
           },
           {
             "uid": "2ee06b72-061c-4e8d-a2ce-eb19ea3330c7",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22882392
           },
           {
             "uid": "c8d9cd1e-3fee-48ed-896c-2a60912cef43",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22882008
           },
           {
             "uid": "7cfe670c-b3ef-4ff8-84e3-68c8e7583dca",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22880856
           },
           {
             "uid": "34d37217-1608-4441-90c4-ee9a7621459b",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22881912
           }
-        ]
+        ],
+        "size": 274584000
       }
-    ]
+    ],
+    "size": 274584000
   },
   {
     "uid": "5e3a6298-d761-47c3-93d8-df321ee467cd",
@@ -710,66 +847,80 @@
           {
             "uid": "b29e4b5e-e906-4a4e-820f-267d01dad33f",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22721361
           },
           {
             "uid": "33e85050-b499-43f8-a735-074587c18280",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22720996
           },
           {
             "uid": "b3709b3a-a2eb-471c-bd6c-040f7f6b7af8",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22721363
           },
           {
             "uid": "839bbea0-e1bc-4cea-bed4-651ecfec9774",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22721781
           },
           {
             "uid": "d9c42bc2-1b6c-42e5-9e1b-0b0a03d833df",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22721414
           },
           {
             "uid": "06511a61-2d10-4724-a3c5-6808d1246fb0",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22721781
           },
           {
             "uid": "3c502fb2-54c9-4b0f-94aa-087bbf552124",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22721781
           },
           {
             "uid": "1c331cde-4f9c-467e-aca4-7b244e45b958",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22721363
           },
           {
             "uid": "e3d6d3ae-514c-4b5d-8734-38001f652b4e",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22721363
           },
           {
             "uid": "8961ceb6-c5a1-4393-8919-9f54e07ade2a",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22720107
           },
           {
             "uid": "8e4456c5-13cc-4123-b176-c63c54cf0aeb",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22721779
           },
           {
             "uid": "397d9d1e-e20f-4db5-959b-ff5bcf6100e3",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22721359
           }
-        ]
+        ],
+        "size": 272656448
       }
-    ]
+    ],
+    "size": 272656448
   },
   {
     "uid": "740e2aa2-7a91-423d-8f75-00548da9a7aa",
@@ -782,104 +933,125 @@
           {
             "uid": "ddbd0e36-7a6f-40f4-9e17-0cf42dd78cf5",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22905335
           },
           {
             "uid": "6f23d5ba-8184-4ed9-adee-ee165ab593f6",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22905335
           },
           {
             "uid": "21b28faf-b46a-4e16-abab-49273641599f",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22905335
           },
           {
             "uid": "9e0c0a4b-0133-4967-8cc8-ab56562a0a04",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22905335
           },
           {
             "uid": "da125590-10ba-460a-bf96-07c1d89bbaf1",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22905335
           },
           {
             "uid": "5df4347d-4098-4f56-9c01-8ec5069e6feb",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "bc37544f-febe-4260-8e99-6a89c406dff7",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "15d48b26-1f65-444c-988a-866dce1f8eca",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "6063aade-946f-4f52-a0dd-ebf2e5415957",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "87bd53a6-70be-4b74-9a39-3099045e6577",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "1c89bc76-38fa-4210-a1d3-d9bf81222448",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "6d441fa5-ed40-4073-a630-64b303214f6e",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "c6498fe5-3eb5-438e-b049-793650e0bb07",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "019c17f3-f75a-4753-9946-2935f4891c42",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "5b257cbd-d344-49a6-9860-ed7faed81ab6",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "d293fac5-028b-4fcc-ae35-ab01e32937de",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "85c577a4-0a00-4d9a-949f-ddd73b1a8519",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "acde6031-736a-4072-9a35-713c8e27491f",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "a8161c0f-c0b8-459a-8136-ef6323928f9e",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 23465975
           },
           {
             "uid": "630488e6-4075-4f75-b39e-a3746fc6cf3c",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 23465879
           }
-        ]
+        ],
+        "size": 466516204
       },
       {
         "uid": "3f7939fa-d42b-4b20-9ca1-bc729958ca79",
@@ -888,66 +1060,80 @@
           {
             "uid": "80b459b1-68b2-421e-9950-1e7bb94b642f",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22721290
           },
           {
             "uid": "720a95be-9c33-4bbc-9466-cc0ff0fa2883",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22760609
           },
           {
             "uid": "28c36440-2349-468a-a3f9-d5bb50a48beb",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22723150
           },
           {
             "uid": "5c0431cf-7e14-41e4-ac9b-86355a0f8601",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22721012
           },
           {
             "uid": "5e540a15-8b8e-4605-a3e2-9d3507b9bf43",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22759804
           },
           {
             "uid": "ce7f217d-58f3-4417-ac62-9f025de94e36",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22722210
           },
           {
             "uid": "e607dd08-0f3e-4ed8-bdcd-205db74ee671",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22722113
           },
           {
             "uid": "40954894-5ead-4876-b39e-94f05169827e",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22723647
           },
           {
             "uid": "54aad0ed-fb63-4be3-b6de-33f6bce4f4a4",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22722154
           },
           {
             "uid": "b60c8405-49fa-4666-81b2-62f0b9e5ad48",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22721005
           },
           {
             "uid": "88b397cf-db76-4e08-8cac-22a0c878cd1e",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 25402864
           },
           {
             "uid": "987a03b0-8331-45a2-892b-7952a1441872",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22760500
           }
-        ]
+        ],
+        "size": 275460358
       }
-    ]
+    ],
+    "size": 741976562
   },
   {
     "uid": "ad6032d0-8f72-4eb2-bf44-c90803d41246",
@@ -960,71 +1146,86 @@
           {
             "uid": "e405a295-8dd0-4031-8a80-4139e15376e8",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 24387692
           },
           {
             "uid": "7fe98ac9-ce5e-4b05-83ed-77b7dc1bfbb3",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22948076
           },
           {
             "uid": "7a99260d-51b4-4df0-b621-8069e1250b52",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22949612
           },
           {
             "uid": "d957258a-ba0d-42bc-a9cb-db85ab362b7a",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22948076
           },
           {
             "uid": "45f646c8-5c9d-4ff7-bf61-7cb0f8776828",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22948844
           },
           {
             "uid": "2259f4bd-3749-4e5b-912c-4471385b3bde",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22949612
           },
           {
             "uid": "38db05a3-df91-4315-927d-c29447515864",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22948076
           },
           {
             "uid": "4336a2c7-4441-4dc2-b368-cf544a0a8a72",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22947692
           },
           {
             "uid": "ce5f38e4-700f-432b-b084-16351edbac74",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22949612
           },
           {
             "uid": "0b518e5a-49c8-47c5-bb70-d1754ea89908",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22947692
           },
           {
             "uid": "eb86457c-2be2-477a-8e12-c91c46bd0eea",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22947692
           },
           {
             "uid": "2834bd56-661e-4b9f-aaed-52c335043427",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22948844
           },
           {
             "uid": "00524e23-d40d-4e99-9bec-9d7f48c8eab1",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22948076
           }
-        ]
+        ],
+        "size": 299769596
       }
-    ]
+    ],
+    "size": 299769596
   },
   {
     "uid": "a4b2bd2d-4b54-4cbf-95a0-6814fa1d474a",
@@ -1033,64 +1234,77 @@
       {
         "uid": "17ed91a0-6311-4065-a821-1eaeab6c75f7",
         "name": "e1",
-        "children": null
+        "children": null,
+        "size": 22754692
       },
       {
         "uid": "9fbcb17a-3001-4569-99df-6a1dedf2c43e",
         "name": "e2",
-        "children": null
+        "children": null,
+        "size": 22738530
       },
       {
         "uid": "3b3a3b02-035f-4a5d-ab23-d90bd9674cee",
         "name": "e3",
-        "children": null
+        "children": null,
+        "size": 22738632
       },
       {
         "uid": "59e31c7f-98a4-480b-b70e-5a534eec5010",
         "name": "e4",
-        "children": null
+        "children": null,
+        "size": 22737096
       },
       {
         "uid": "5ad327c0-78bd-4835-9682-7f49a7973aa1",
         "name": "e5",
-        "children": null
+        "children": null,
+        "size": 22754760
       },
       {
         "uid": "2426bd33-7d78-4d77-97c9-bde0b83b8876",
         "name": "e6",
-        "children": null
+        "children": null,
+        "size": 22741286
       },
       {
         "uid": "59d7c282-1622-449d-a693-aa73b1eb10d0",
         "name": "e7",
-        "children": null
+        "children": null,
+        "size": 22738598
       },
       {
         "uid": "ab51a360-d691-48a8-a4a0-537729c49d14",
         "name": "e8",
-        "children": null
+        "children": null,
+        "size": 22737062
       },
       {
         "uid": "1b763611-6bad-437a-8a63-cae2a9253a04",
         "name": "e9",
-        "children": null
+        "children": null,
+        "size": 22738632
       },
       {
         "uid": "bb41e32c-4db6-4ead-8380-a9d928513009",
         "name": "e10",
-        "children": null
+        "children": null,
+        "size": 22738598
       },
       {
         "uid": "f6e8eba6-5bdd-4281-8aa8-26c008b25e36",
         "name": "e11",
-        "children": null
+        "children": null,
+        "size": 22738632
       },
       {
         "uid": "09b10870-8499-460e-b7fe-802956ad5382",
         "name": "e12",
-        "children": null
+        "children": null,
+        "size": 24176678
       }
-    ]
+    ],
+    "size": 274333196
   },
   {
     "uid": "e20e8950-f968-47b1-a6b6-9d2364d6be6c",
@@ -1103,66 +1317,80 @@
           {
             "uid": "c5d520b2-58eb-4c43-9863-c4b10ef145e5",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22680332
           },
           {
             "uid": "952554eb-b584-46f1-8ccb-752b91318fd7",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22723032
           },
           {
             "uid": "41fc2a20-f0af-4b4c-b814-f2414a79a07f",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22680400
           },
           {
             "uid": "c2033686-f63e-4e52-823d-4a49134ba5e4",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22722196
           },
           {
             "uid": "1d1c406e-1def-47c0-9254-392eee020170",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22723032
           },
           {
             "uid": "5cc4a433-3c25-481b-8221-dee70693b12f",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22722162
           },
           {
             "uid": "e488f9bb-b0ef-4b57-b007-8a5d1baf6dc0",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22722196
           },
           {
             "uid": "c647c8c0-e594-490a-8162-9b24441d0641",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22723416
           },
           {
             "uid": "7f084cc3-2d2e-43c9-a2c8-1fc1ec797b24",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22722196
           },
           {
             "uid": "706006d3-e3e9-48b8-8eb2-3243cf2d206a",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22722162
           },
           {
             "uid": "e3924deb-ec5f-4f17-a73f-64a43ca62d56",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22722162
           },
           {
             "uid": "36a655b0-c5e8-4a91-ab46-95a66943ca13",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22722964
           }
-        ]
+        ],
+        "size": 272586250
       }
-    ]
+    ],
+    "size": 272586250
   },
   {
     "uid": "8cfb2ba3-0149-4143-826e-26c7ae4e6b39",
@@ -1175,129 +1403,155 @@
           {
             "uid": "dc2dbd44-534d-47a1-97a6-73f0c211f23d",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "4e483d9e-b100-4f28-a784-dbcbcbe84905",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "07682c11-557f-4735-8fd4-c00e54487c2c",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "f3074a7f-8c9b-4701-acad-35121d95d972",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "a45584a4-b48c-4cac-b732-50df550070e9",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "253610c4-2737-49da-ad0d-974e6cae7ca9",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "a12d54e5-f815-4eb2-b5b8-fa5a94414fd5",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "d68f81da-c6d3-4931-9820-ed5df6100f99",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "58a8a532-770c-41c2-ad4e-0d297117e6d6",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "da55c7c3-9274-43d9-9bec-71c6b9158bfa",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "61ae24a1-127d-4316-9ba8-5fe32e71827a",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "05b56267-e49b-4a4c-a4c4-c91c8b564760",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "b753395b-e3f3-4d04-ac20-85bd57be3efa",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "c4b7083e-ef63-493c-a471-230f0200e9e2",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "264204ef-5dab-4db8-8064-b8566088c6aa",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "67ada30e-1907-4117-a022-572865ac9460",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "90b35eeb-3026-4773-a5dd-25aad4cd7c4c",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "5301de33-5281-4726-a857-53e016e934b2",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "8433bdbb-71f1-44d6-b836-88e1159d5664",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "dd60e6d5-5085-44c4-a1f7-a075a673e499",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 23536618
           },
           {
             "uid": "16febdc3-77d4-4dce-a4e6-95cdcb8bfd46",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "67900a7c-0146-401e-9911-a039b6851585",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "307ee987-722d-4bbb-b2d5-75972d6887bf",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "f82d6dbc-4cc7-4537-966f-e85ad9c1444c",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "57340c4f-3ed9-4d63-86a5-65e17247c6b3",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 23424490
           }
-        ]
+        ],
+        "size": 588674266
       },
       {
         "uid": "751fcaa6-f739-4567-8806-03b10cfafe74",
@@ -1306,129 +1560,155 @@
           {
             "uid": "db0be708-e48c-419b-9744-1b49a768f3f5",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "5f0ec17a-f98d-4b81-a880-759ebbbf33c7",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "b8f89420-0a05-4604-b784-c06a4f5c241a",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "ffa9ed20-b8b0-4d7d-9dce-d30e14a242d9",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "29dae315-3a71-4f6d-8825-0046cbe2b738",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "c4dff7eb-6274-4bab-8da2-ee419476122a",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "cb5699be-95fb-4f63-ad9e-c24d97326508",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "dcd9fa28-5134-4849-9807-866e1fdded51",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "d23c08d0-a34b-432a-a119-2cea804eaea9",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "c105d9b5-5bc7-41fb-864e-cb82ea723a0e",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "72b6629a-5b72-490e-a112-89017c7f13ff",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "7a171c77-f94c-4ad3-9ba7-3256414116bf",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "3ecdc7d7-c32b-483b-9d5d-a1a53c35940d",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "bde35f53-bb2b-47bb-af37-466738af4aff",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "d24b992e-e507-44cb-bcbb-e826a7c77768",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "dba0e49d-0d89-484a-a504-60d48dc4fc56",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "0d7f641f-db40-445a-af79-5d9465dd5abf",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "de42b742-edda-43c4-b9b8-661f5108522e",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "8114591b-43ca-4dcb-8bcd-387f1a7669fe",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "6c08358f-ea17-4379-9f10-256560784b02",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "3378e3f2-9e47-47cc-97b1-18dabc563e8b",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "f29e639a-8fb7-4de7-9f78-d6918b5ff21a",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "95dd0e18-3dbb-4645-ab91-8349ae0607a5",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "15271b82-ce12-455d-b720-2f607acf91c9",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 23552746
           },
           {
             "uid": "820273d9-dddb-4413-b879-2c0a26a0698e",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 23552746
           }
-        ]
+        ],
+        "size": 588818650
       },
       {
         "uid": "0b29c63a-c33d-44d8-9bc3-c697103466cc",
@@ -1437,66 +1717,80 @@
           {
             "uid": "1fdffbb7-c231-41ec-b3fc-eee50cca1d87",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "969f140e-8bf4-4b60-98ed-af3e8cc23b70",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "6f644f82-9ebc-4c4d-b3db-2c15ef48ae2c",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "841d373f-f306-4c06-9976-121ba0f46230",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "bc4c7288-16d6-405a-a7fd-c54985cfb4cd",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "87f7567e-581d-4f87-902e-188833c9341f",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "ef5012f9-a63a-4d07-88c1-573f7f5b8e30",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "6d8da5a2-d040-47b3-a70f-f781158a2ed3",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "18437c0e-d0c9-4585-9c0d-81649805e84b",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "fa6e8c16-52c3-4bd9-b620-0ac9e6f61cba",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "715bd49f-40d5-46b9-aa14-e7d061123820",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23633900
           },
           {
             "uid": "01a80b9f-454c-45f8-8d24-e4142b481519",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23633900
           }
-        ]
+        ],
+        "size": 283606800
       }
-    ]
+    ],
+    "size": 1461099716
   },
   {
     "uid": "9dc4dfc8-0c4f-445d-ad57-784f17ee3a3a",
@@ -1509,59 +1803,71 @@
           {
             "uid": "e08399a9-f284-4207-8edd-88446988a9d5",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22737989
           },
           {
             "uid": "40e465f9-ef3c-464a-aa9a-e30ffcc25d75",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22737989
           },
           {
             "uid": "02e47992-c897-48a1-be6d-72f38713b0eb",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22737653
           },
           {
             "uid": "52cc17ea-c3a1-484e-a7b0-337849b90101",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22738037
           },
           {
             "uid": "c610bc85-7871-452e-b034-a98df463d9ba",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22736837
           },
           {
             "uid": "b9ac107f-de72-4a87-9363-e4099d168c44",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22753013
           },
           {
             "uid": "c224c27a-f017-493a-aa43-7972e2ec6c33",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754549
           },
           {
             "uid": "7f228941-b989-42cb-abcf-163c518da184",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22753397
           },
           {
             "uid": "0983ccfe-fcce-44ea-bd49-42380a2cd4d1",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22753349
           },
           {
             "uid": "1f3c2788-0456-40ee-a3b1-1f7e20ce9aaf",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22753397
           },
           {
             "uid": "c199ce49-8f10-4f67-9834-26880ced003a",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754565
           }
-        ]
+        ],
+        "size": 250210775
       },
       {
         "uid": "7687baa9-cc70-4b99-9548-e12844a66153",
@@ -1570,71 +1876,86 @@
           {
             "uid": "46f881bd-783a-4c1b-ab59-c540578bace2",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738038
           },
           {
             "uid": "774d8bda-be92-4e22-9eca-c3721cc29f76",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22736886
           },
           {
             "uid": "9c759ce2-2168-4289-a980-9842b6af64fa",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22738422
           },
           {
             "uid": "4e4ea783-b8de-4b83-b363-8885a562526f",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22738422
           },
           {
             "uid": "b3cdb145-6a96-4cd7-a061-00183437c8ee",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22736502
           },
           {
             "uid": "dffcd382-f0a0-43e9-978d-9c098aa6b3e4",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22737654
           },
           {
             "uid": "585550a2-92d8-4b14-b7ea-7e1be4ee785c",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22736886
           },
           {
             "uid": "b56116f5-33a0-40e9-8206-9aa03f31d196",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22738038
           },
           {
             "uid": "2103a3d3-20a8-4d5a-9666-2a303b21dd2c",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22738038
           },
           {
             "uid": "da2b05be-a297-4fea-937e-1779b002e0e0",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22738038
           },
           {
             "uid": "5c2d54b0-09af-4262-abdc-1b9cf5ffd9e8",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22738422
           },
           {
             "uid": "9939bb3a-1d7a-4454-8cfd-4f7e8f14ba7b",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22738096
           },
           {
             "uid": "92ae922c-1d19-4e0c-8f50-f6ba1f2d45a6",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22673862
           }
-        ]
+        ],
+        "size": 295527304
       }
-    ]
+    ],
+    "size": 545738079
   },
   {
     "uid": "eea58d20-f251-443e-bc13-9711fdbca565",
@@ -1647,69 +1968,83 @@
           {
             "uid": "79a6a48e-ed83-46c6-a78d-588efeb05504",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23281608
           },
           {
             "uid": "461da215-8585-4e64-a774-1bf8bf3bc141",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23234376
           },
           {
             "uid": "9e1a92d5-9823-409e-bad1-9feda3a87859",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23248968
           },
           {
             "uid": "a72c4c9e-004b-42f8-bc99-9d0b1f121e63",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23250154
           },
           {
             "uid": "836a8c54-a8d9-445f-b3ac-ea9f5053b60d",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23233608
           },
           {
             "uid": "b0129e3f-dd45-464b-a8e9-f0fe25d480a8",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23232840
           },
           {
             "uid": "5dc9793d-7c5c-4a25-aad6-1c6396396cf0",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23233608
           },
           {
             "uid": "c25b8c44-1f8d-46d3-a8e1-40f73fb2ebcc",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23279688
           },
           {
             "uid": "12ae6297-0e32-4337-8a95-ba0b766d4ae1",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23183722
           },
           {
             "uid": "ba59dd91-e59a-46ac-808a-aa68943b77f3",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23231688
           },
           {
             "uid": "58f7faed-6ebf-4e66-9ad8-987de1416773",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23312328
           },
           {
             "uid": "1adb4029-f8d1-4b50-b811-62dac5e2a4d6",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23215560
           },
           {
             "uid": "8f37e004-6128-42bb-80b3-a7a484ad23c7",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22754308
           }
-        ]
+        ],
+        "size": 301692456
       },
       {
         "uid": "a378ec3f-d6ef-4aeb-a6ac-140e47e02875",
@@ -1718,69 +2053,83 @@
           {
             "uid": "bf75353f-78e6-4ede-b868-6c0c28729c5a",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23232422
           },
           {
             "uid": "b3e07973-75d8-4bfd-948f-46045b98cefb",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23234342
           },
           {
             "uid": "7e417f47-7917-4b38-8814-8d008c0b5090",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23233608
           },
           {
             "uid": "f7a588e3-393c-42c9-b3b2-f2fe35101c87",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23234376
           },
           {
             "uid": "9379ff2a-3c26-4316-911d-8340267ff3b2",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23234376
           },
           {
             "uid": "b13a592f-b35a-4dd4-8859-d93d1fef4131",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23234376
           },
           {
             "uid": "c51d66cf-a277-48ce-a841-8a9118ff1be4",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23232840
           },
           {
             "uid": "ce7828a0-3762-476e-a27a-362d9c94fbaa",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23234376
           },
           {
             "uid": "d6d43139-b392-4c18-bcc7-ac5f87638203",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23233642
           },
           {
             "uid": "38270385-6573-463e-91eb-5681f419294b",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23234760
           },
           {
             "uid": "4d7337df-c5ad-4501-9d8f-c71e3e88b2ab",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23234760
           },
           {
             "uid": "0c239371-dec8-4744-8a36-9ec3038b6338",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23234760
           },
           {
             "uid": "04fd6e7c-b47f-4e81-ae19-eef0bf3778ce",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22752422
           }
-        ]
+        ],
+        "size": 301561060
       },
       {
         "uid": "44385c8e-5fb5-408c-aa53-e037b55d88f0",
@@ -1789,71 +2138,86 @@
           {
             "uid": "d5fb5379-d0e6-4e4c-bc93-07960cb34792",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "e58a17ba-d0d5-4487-a641-0cda0a906014",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23217480
           },
           {
             "uid": "6c66d4a2-3168-435c-84b9-91037658921e",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "b3e5d007-46c2-45a4-b08d-3e3bc9733eb8",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "96d8b773-9a0a-46df-98ed-1c2517f8db67",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23217480
           },
           {
             "uid": "04ede3f2-3f1a-4901-a4ae-fb072fb04050",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23217096
           },
           {
             "uid": "19ce75cd-3507-47f7-a9b2-d71cf78a8cc3",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "e438affa-0f94-41e3-b927-a4d2c57194c0",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23218282
           },
           {
             "uid": "827cbb54-ba89-47f0-a0c0-b69288d4230d",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "44b70243-698a-40cf-a1c0-1539bbd6f3b5",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23218248
           },
           {
             "uid": "8abcd626-f391-47fe-a1f4-c35023ef109d",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23217480
           },
           {
             "uid": "c19343c1-65de-4fa1-abce-b2e0f6d06bbc",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23217480
           },
           {
             "uid": "7d81ba53-6b5c-4179-b210-ba4cf90ed9a9",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22739716
           }
-        ]
+        ],
+        "size": 301354502
       }
-    ]
+    ],
+    "size": 904608018
   },
   {
     "uid": "b5cc4a5e-3714-41d6-9278-f64864047879",
@@ -1866,129 +2230,155 @@
           {
             "uid": "d5532770-952d-4359-876e-612165dc4292",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 48027883
           },
           {
             "uid": "b5c8a52e-8a97-40a1-b6da-1b75116a9f8c",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23979832
           },
           {
             "uid": "9e44c878-5c48-4790-8354-60ae57e25930",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 24113411
           },
           {
             "uid": "9e1a618d-9c8c-4586-bdff-77c34adf41ed",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 24148024
           },
           {
             "uid": "f48ffe2b-81a3-4ceb-b7c8-7a18da58d08e",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 24073529
           },
           {
             "uid": "1240c706-6718-4b49-b9fa-63ff85df1bbd",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 24115716
           },
           {
             "uid": "1c2c7695-5eac-4437-91ba-1511aac87dee",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23987843
           },
           {
             "uid": "a1eb3b26-716e-4a5d-8f1c-499505950a0b",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 24313528
           },
           {
             "uid": "9a3613f6-25f8-4957-b52b-ea48150f5f2c",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 24548483
           },
           {
             "uid": "935add51-feb5-462d-8b58-52ffb70630fd",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 24113464
           },
           {
             "uid": "df0249be-7769-46d5-aab3-fa46e6b49712",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 24027779
           },
           {
             "uid": "e8d24a31-ce72-4d8c-bc6c-eac0bc40f338",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 24145231
           },
           {
             "uid": "7ca0fbee-8cfd-459f-b134-26cd711a995d",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 24177103
           },
           {
             "uid": "151c1407-f156-47e0-b51e-7b9437aabda2",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 25578756
           },
           {
             "uid": "3b1573f4-840b-41b6-9d44-5e8bc79ae2b6",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 24299983
           },
           {
             "uid": "547c3264-c58b-4fad-84f1-ac100c0759f6",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 24286595
           },
           {
             "uid": "88241024-f9ff-4db4-a37f-afda8ab78a16",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 24268164
           },
           {
             "uid": "17cae799-8289-4c53-b740-e6f5238102da",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 25522639
           },
           {
             "uid": "04d9c382-f95e-4255-a275-a4fdb46a43c8",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 24401796
           },
           {
             "uid": "880671f5-c9cf-4883-964c-0ef357a2d27b",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 24252088
           },
           {
             "uid": "8ad2d904-d28f-4b8d-8338-eb4455fd548f",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 24484303
           },
           {
             "uid": "792e6a18-bec0-4542-b9ed-57a36d4edc5f",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 24129155
           },
           {
             "uid": "816662ea-dc0d-4704-a24d-88c0891488df",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 24396036
           },
           {
             "uid": "3ec8314e-ce3e-4e0f-8185-17e37b0134dd",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 24497743
           },
           {
             "uid": "f5603a72-4c89-47ba-a2d2-870a211564ed",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 26192770
           }
-        ]
+        ],
+        "size": 634081854
       },
       {
         "uid": "6c2a3062-7c93-4f43-a023-641065ac5ba8",
@@ -1997,131 +2387,158 @@
           {
             "uid": "a9c5fb87-8223-4c45-912e-f2d764aef04e",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 27545987
           },
           {
             "uid": "7b8ca236-9edc-4eeb-9d6d-8aedd6cfe5cb",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 24665982
           },
           {
             "uid": "b6ae97d8-11da-48db-aca8-7ba825170b5b",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 24505470
           },
           {
             "uid": "879a12dc-7de6-4e79-870e-5a069590a3c4",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 28345086
           },
           {
             "uid": "e2e51945-5ae3-41bf-b48c-fa381154ea00",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 25143727
           },
           {
             "uid": "da193ada-8907-48e6-93f8-c350bfe5a397",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 25146367
           },
           {
             "uid": "bb2572cc-3ac1-4b04-8088-25a1fc54bda9",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 25463882
           },
           {
             "uid": "a61d71aa-533a-439c-bba4-7b093d1b66ab",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23227130
           },
           {
             "uid": "3fb22234-e5c1-4ff8-9bd2-03ae0084e742",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23707520
           },
           {
             "uid": "e9dbd520-42a8-4c18-8d93-23ffe9330924",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 25463936
           },
           {
             "uid": "45caede4-84d7-4c73-ac87-be1d1d907597",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 25143680
           },
           {
             "uid": "b5fe10e9-0655-44b6-b4bd-cd67bcce7c1e",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 25944266
           },
           {
             "uid": "4989962b-6bb8-457f-beee-43a568013250",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 25944212
           },
           {
             "uid": "db98dba9-2bc7-4522-86b6-225f603a9b55",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 26905470
           },
           {
             "uid": "d2ed47d5-6eae-4821-85e3-82aebdfd399a",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 26425063
           },
           {
             "uid": "7bbabb7d-26df-4098-b357-73f9da3d96c0",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 28347006
           },
           {
             "uid": "c00dc1a7-01c9-4f13-9888-d537c55d2f94",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 28347008
           },
           {
             "uid": "2b43e45a-8f41-44dd-8f10-bf891b876c2e",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 28347006
           },
           {
             "uid": "5605f130-7f42-47a6-9434-62ccddc02f5c",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 28347054
           },
           {
             "uid": "87a45165-535a-45f6-8385-79d1d5f3aad2",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 28346954
           },
           {
             "uid": "352d8ee4-17e2-47b3-bb2a-c7eec5e075d9",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 28347060
           },
           {
             "uid": "3d933da6-29c9-4632-8da9-8384f96175e5",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 27866186
           },
           {
             "uid": "4acc065b-a096-4de7-b90a-2beff45c986a",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 28347006
           },
           {
             "uid": "b1a3d975-f047-4438-bb41-38aa3e1780b3",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 28347006
           },
           {
             "uid": "db4f8808-520e-4269-a653-ee837d066ea3",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 28347004
           }
-        ]
+        ],
+        "size": 666567068
       }
-    ]
+    ],
+    "size": 1300648922
   },
   {
     "uid": "5e054b4b-4a32-4054-aba1-9f89e1a12617",
@@ -2134,66 +2551,80 @@
           {
             "uid": "b911523e-10cf-4235-bdc2-239b4471970a",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22881472
           },
           {
             "uid": "633e03ca-2804-421a-8f08-ffde6a0815d0",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22881890
           },
           {
             "uid": "ccdfb5e4-f1a7-44ab-be43-dd0cab8a58f3",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22882726
           },
           {
             "uid": "428f6d8e-f96e-4f80-96b1-e727829183d8",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22880636
           },
           {
             "uid": "8d803d2d-3a70-421c-9a12-2e7e2e735fef",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22882726
           },
           {
             "uid": "51469898-7bbd-41ac-a774-caf3d91fe80e",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22883562
           },
           {
             "uid": "66187024-55e7-4f7d-9fa8-443eb1275478",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22881890
           },
           {
             "uid": "a65b3e28-86cf-4bdf-9eb7-df5086ae0b79",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22883562
           },
           {
             "uid": "cbfcbbbc-b589-4bfd-87c2-71b6878427a2",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22881890
           },
           {
             "uid": "6df8fcd4-b456-4aca-b383-63fde739cc58",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22883980
           },
           {
             "uid": "89f1762c-e0a7-412e-8b53-32a0fc1d65ec",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22881890
           },
           {
             "uid": "bc583b4a-1141-4533-8eba-18db5808ab8b",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22881890
           }
-        ]
+        ],
+        "size": 274588114
       }
-    ]
+    ],
+    "size": 274588114
   },
   {
     "uid": "f43c8206-8ed4-460e-b2a4-49480e55fe65",
@@ -2202,64 +2633,77 @@
       {
         "uid": "9ba8ff88-6542-4620-ac3d-23374170f1dd",
         "name": "e1",
-        "children": null
+        "children": null,
+        "size": 22721885
       },
       {
         "uid": "fea208f5-dd1a-4961-a1d6-ac5ec76e38c2",
         "name": "e2",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "7ebbcf3b-b35d-468d-8c0c-4b8f2dc8527b",
         "name": "e3",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "bd517285-5398-41b1-b4e2-686b95f08efd",
         "name": "e4",
-        "children": null
+        "children": null,
+        "size": 22722789
       },
       {
         "uid": "8db959a1-c265-42cd-bc15-73d5e1ae5765",
         "name": "e5",
-        "children": null
+        "children": null,
+        "size": 22723207
       },
       {
         "uid": "829f6401-8d8b-4304-8d12-41079279209a",
         "name": "e6",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "2bd0f8cd-256f-4606-8603-00fd5110e79a",
         "name": "e7",
-        "children": null
+        "children": null,
+        "size": 22721117
       },
       {
         "uid": "d4901b41-5374-4441-948c-cafec56a26ec",
         "name": "e8",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "1da5fb6f-faa9-4f5f-917e-d8901961e5a5",
         "name": "e9",
-        "children": null
+        "children": null,
+        "size": 22722789
       },
       {
         "uid": "e868a0f0-2b66-41bb-ab54-9eda23262989",
         "name": "e10",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "682316f2-7049-42b8-ad96-a867d45b6fb7",
         "name": "e11",
-        "children": null
+        "children": null,
+        "size": 22721953
       },
       {
         "uid": "098efc45-7afa-4b32-ac99-30a7ae7ee645",
         "name": "e12",
-        "children": null
+        "children": null,
+        "size": 22721885
       }
-    ]
+    ],
+    "size": 272665390
   },
   {
     "uid": "522abf89-65e3-44e5-ab91-e8e878e98c18",
@@ -2272,71 +2716,86 @@
           {
             "uid": "dbd14e61-b80f-42c2-965c-236888d2cd25",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22721885
           },
           {
             "uid": "63dec6da-a46d-409b-a8e5-3df042905a79",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22680157
           },
           {
             "uid": "74c573a0-44fb-4aeb-91ce-349c8d690eb7",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22722789
           },
           {
             "uid": "2d83cba6-8be8-4cd8-a932-363670b8c50c",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22721953
           },
           {
             "uid": "3dadfe42-d9b0-42e9-98ae-40e0828d413a",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22721953
           },
           {
             "uid": "0c87e764-c12c-4b2f-ad58-7126d8d18c7d",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22722789
           },
           {
             "uid": "450274c5-8da1-4e1d-a1fb-3cfbc459cc20",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22680123
           },
           {
             "uid": "ac21b86a-5fbb-4aea-ac61-a002e06bf580",
             "name": "e7.5",
-            "children": null
+            "children": null,
+            "size": 22721767
           },
           {
             "uid": "b55318f2-1451-4a2e-b414-db20e69f7ad5",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22722789
           },
           {
             "uid": "1aa879fc-e1bc-49e9-8563-2f710f358726",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22722789
           },
           {
             "uid": "58c45f55-b588-4080-9d0e-77e21de8dda1",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22722789
           },
           {
             "uid": "4224bb58-94b7-4da0-8a75-7f9d8caf67de",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22721987
           },
           {
             "uid": "375688cd-611d-4fbf-9809-15e2f63f9aec",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22721953
           }
-        ]
+        ],
+        "size": 295305723
       }
-    ]
+    ],
+    "size": 295305723
   },
   {
     "uid": "e63668d0-6aca-43f3-8816-e9ab99d07025",
@@ -2345,69 +2804,83 @@
       {
         "uid": "ff5db7b1-530a-404d-b611-9f30136fc308",
         "name": "e1",
-        "children": null
+        "children": null,
+        "size": 22721166
       },
       {
         "uid": "a1c53309-f5f3-4861-b3fa-9c26d1382f5f",
         "name": "e2",
-        "children": null
+        "children": null,
+        "size": 22721316
       },
       {
         "uid": "b617cbbd-27cf-4090-9130-53b1dcd99562",
         "name": "e3",
-        "children": null
+        "children": null,
+        "size": 22722937
       },
       {
         "uid": "3bfbcabb-1ff5-47a9-ab9c-dc7422dbcca3",
         "name": "e4",
-        "children": null
+        "children": null,
+        "size": 22721954
       },
       {
         "uid": "a5f25225-541c-44dc-82f1-2f787d39ccd4",
         "name": "e5",
-        "children": null
+        "children": null,
+        "size": 22722985
       },
       {
         "uid": "515d5743-f9ba-4b86-81e3-cc805b2a632d",
         "name": "e6",
-        "children": null
+        "children": null,
+        "size": 22722154
       },
       {
         "uid": "e39ccebc-6d31-4ee6-a1ad-a1d4894c056a",
         "name": "e7",
-        "children": null
+        "children": null,
+        "size": 22722937
       },
       {
         "uid": "05064a4c-d1bb-4c53-a84d-fa45b6585b38",
         "name": "e8",
-        "children": null
+        "children": null,
+        "size": 22722149
       },
       {
         "uid": "d46c6782-7316-42e3-ae19-a1769ce428eb",
         "name": "e9",
-        "children": null
+        "children": null,
+        "size": 22723036
       },
       {
         "uid": "d7f10c75-9d7a-46c5-964b-d18770d78f24",
         "name": "e10",
-        "children": null
+        "children": null,
+        "size": 22722200
       },
       {
         "uid": "930486cd-0745-4fcd-947e-0cfa904aefe8",
         "name": "e11",
-        "children": null
+        "children": null,
+        "size": 22722937
       },
       {
         "uid": "45d253c3-7a82-4bc3-b6e3-9c2d28aa30ed",
         "name": "e12",
-        "children": null
+        "children": null,
+        "size": 22722101
       },
       {
         "uid": "467f28c1-7b64-43e6-bf1d-7a46fb72b43b",
         "name": "e13",
-        "children": null
+        "children": null,
+        "size": 22722937
       }
-    ]
+    ],
+    "size": 295390809
   },
   {
     "uid": "a53baae9-b9f7-4d10-a8ae-393c6f87d065",
@@ -2416,64 +2889,77 @@
       {
         "uid": "06ea0731-cfd9-43e3-a772-bb30ee495514",
         "name": "e1",
-        "children": null
+        "children": null,
+        "size": 22881644
       },
       {
         "uid": "75afdfbd-425a-48e6-9038-c2c07ff70ef9",
         "name": "e2",
-        "children": null
+        "children": null,
+        "size": 22880876
       },
       {
         "uid": "932229aa-a17f-457e-a01f-9222f33cb0d7",
         "name": "e3",
-        "children": null
+        "children": null,
+        "size": 22882412
       },
       {
         "uid": "054424fa-08d2-4a2c-bd26-adcba7494aa1",
         "name": "e4",
-        "children": null
+        "children": null,
+        "size": 22880876
       },
       {
         "uid": "20da3fa9-139d-4d1d-8c1b-0d7130e960d3",
         "name": "e5",
-        "children": null
+        "children": null,
+        "size": 22882412
       },
       {
         "uid": "9cde7185-9f50-4864-a3b0-e662ce8acc8b",
         "name": "e6",
-        "children": null
+        "children": null,
+        "size": 22882412
       },
       {
         "uid": "8a3cf5eb-9c65-4225-a4be-fabbf690d436",
         "name": "e7",
-        "children": null
+        "children": null,
+        "size": 22881644
       },
       {
         "uid": "d1b2282f-996e-4cce-a514-91a700e42ebb",
         "name": "e8",
-        "children": null
+        "children": null,
+        "size": 22881796
       },
       {
         "uid": "0f211cc7-00d2-4b26-a1eb-5853625557b6",
         "name": "e9",
-        "children": null
+        "children": null,
+        "size": 22882598
       },
       {
         "uid": "8b8b752f-f0e4-4398-8a99-7bc4ff6cd365",
         "name": "e10",
-        "children": null
+        "children": null,
+        "size": 22884134
       },
       {
         "uid": "fea5a195-4480-4e36-b46a-7be3389445ed",
         "name": "e11",
-        "children": null
+        "children": null,
+        "size": 22882598
       },
       {
         "uid": "441a9398-f78b-4e64-9202-1696cb516dd7",
         "name": "e12",
-        "children": null
+        "children": null,
+        "size": 22883332
       }
-    ]
+    ],
+    "size": 274586734
   },
   {
     "uid": "e1d84d0c-ad2e-4b64-8246-975ca6d61ac5",
@@ -2486,129 +2972,155 @@
           {
             "uid": "f85f8959-fd90-4885-adf0-8cc897f56075",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22762546
           },
           {
             "uid": "2092a36a-b7ef-4864-8325-4bec3a411494",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "5ff3f9ac-acbb-4d59-b35b-be8eb9ccf34a",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "3970aa33-11fc-437f-a1fd-12e1a6b5d234",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "2e89d035-4b24-441d-9ca8-12a0e6e74b82",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "5fbd92f6-b1b6-4645-bfa6-ff975fd49b2e",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "f8d5218c-ec4f-44ad-a2ef-8d09db03322a",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "964b4442-8414-44f0-a423-2b3b8d16e5b1",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "34bd5587-c287-4ac4-87b0-f7c1e6518f5a",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "ae483918-ce33-45dc-a69c-d2c5784fd3ea",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "4d400c35-5b90-49f8-9219-7c77b96d4e35",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "75e0fe57-4cea-40ba-a7b8-338d0eb62d86",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "850cc00f-7ced-4ec1-a6bb-6dd152bcfc68",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "62519656-1f50-494b-bf2a-da21a94eaadc",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22770558
           },
           {
             "uid": "473f3233-575b-4dba-9c07-88f30962ae49",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "e6be2fdb-884e-400d-bcf9-d40faa12bf15",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "0ee3d615-0f48-474e-81ea-b8e5f3db357c",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "f3242c95-b128-49e6-9ee8-b767acf4d70a",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "9f717194-940e-48a1-a146-408540b41bac",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "321602fc-e34f-427c-8ae8-8110eded4534",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "d7609ba4-f7ab-4d69-8ed7-4fbbbff65d75",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "f5c5c30d-5540-4eef-be7f-c3060927bdda",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22770606
           },
           {
             "uid": "84eab410-1270-4d2d-9f11-2e06439e55b1",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "a071512d-c983-4dad-b8a3-5ed66eab57de",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22762542
           },
           {
             "uid": "67da88f0-4649-484e-a58f-d93d1750902b",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 24244343
           }
-        ]
+        ],
+        "size": 570609819
       },
       {
         "uid": "4f13f4f1-1790-4870-b704-37859c7d612e",
@@ -2617,129 +3129,155 @@
           {
             "uid": "57c20903-3d74-4877-8092-c30efc4ea455",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22752126
           },
           {
             "uid": "a12db629-8d02-4218-bd99-e6d3f485cf77",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "ecbf4876-f09e-43bb-b52f-073e4efd657f",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "43b4403d-c54d-4635-b14e-2100d75fd5ff",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "ecba1fff-9fd3-46c3-bc1b-c094bcf8d642",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "f773773d-608a-4904-8993-afc18c97c6d4",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "2aefe792-8f6a-4dd4-a0b4-093fe14af787",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "2771356a-1042-4c93-97d4-d4be7424bfbf",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "3d827e7f-31bd-4438-83ac-e3ea8542b5fc",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "cc6c5201-bb73-43ab-9654-681a3d1c2ba2",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "60e27a54-5db2-40ea-b65a-50e804a7f0a0",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "0c58f547-38d6-4bea-8b7e-04ace6acf0e2",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22746798
           },
           {
             "uid": "74675f52-6eca-40c2-a4c4-78e250aa7b5c",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "2afcfeef-9660-4390-87f9-e32d3b84fa5e",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22754430
           },
           {
             "uid": "ec90210a-7437-4706-93c2-53a9de032a9d",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "3b3b4f2b-ca96-438d-a4b0-704699ef11de",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "f112bf8a-6eb1-4932-aa78-3592bbbf93b0",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "811416a7-4c70-4a26-b848-0c25aa69c051",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "7182689b-9d3e-431b-ba89-82b8b6d0de32",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "8e3bc80d-b48e-48e7-9199-e824c0146aa3",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "1cd9b2ef-7f74-474d-8018-e4f030fc6444",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "b150932b-45ad-4bf7-b13b-ef9628952b1c",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "920c0cb5-9202-481c-873d-abbf13d967a1",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22754478
           },
           {
             "uid": "4739b012-d2ac-4974-8c4a-089c82d42c51",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22754427
           }
-        ]
+        ],
+        "size": 546097341
       },
       {
         "uid": "1d29ab4b-0fb5-4073-aea4-b1abd4e0d829",
         "name": "ordinal scale",
-        "children": null
+        "children": null,
+        "size": 115145045
       },
       {
         "uid": "90744260-09d9-49e6-9991-cb5c9c0cf335",
@@ -2748,124 +3286,149 @@
           {
             "uid": "9f57f6a3-1525-4b8b-b972-29d86b8f3ef0",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 45794489
           },
           {
             "uid": "7b44b06d-4923-4bb5-976d-28f85e47fee2",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "81bc492c-248f-4cab-9b14-c5d2a9882d22",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "9496a19c-a6ac-4b73-9ac5-bcd2d3280bc8",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22752571
           },
           {
             "uid": "a1bebe49-4791-440b-b5b4-0b67a5c31719",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "47872c4c-82d0-44dd-a419-05a868c5fdb6",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22752625
           },
           {
             "uid": "7bb9d66e-f39e-40c5-ba5d-bf764d8cdd9b",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "986c8106-5406-476a-9e09-0c6ae8ee55d0",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "3225782c-9b5b-4601-a38e-6fa24b475415",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22754054
           },
           {
             "uid": "5aca1f17-4b65-4d05-ba4f-afeeffec5dd1",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "0e1dafb3-20bd-4300-a0f4-46bc517c5ccb",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "ef2c3f46-ee55-47b8-babf-38f5660a5ce9",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "7f60ce8b-a9dc-4396-a437-72ef1f1a260b",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22753283
           },
           {
             "uid": "a6a74bcd-12e6-4fd9-a3db-f9e5c7f9a87b",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "939dd2ef-0aab-4510-8f3d-bef0df3ded87",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "957c0252-207a-491e-b5d3-2662643f8765",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "4cc588fa-2e58-4a05-8e6c-7ab8205419a1",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22754106
           },
           {
             "uid": "3184ec5b-b578-4762-b1e0-6848f6a4c3aa",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22753282
           },
           {
             "uid": "fd4280ff-2f52-450f-8579-48b275eb56a8",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22753283
           },
           {
             "uid": "a5a22658-8fc5-4dbb-a931-ee63826238ad",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "c822e1d7-db25-4651-a787-c438f3e5ee60",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22752570
           },
           {
             "uid": "e8e247d1-0435-4e54-aff7-ce135e1cace5",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22753338
           },
           {
             "uid": "029558d5-5ca1-4123-bdcc-d890ea1e3408",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22753285
           },
           {
             "uid": "e0518c48-dc3f-4fc9-a03e-d1ac9d49f515",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22752515
           }
-        ]
+        ],
+        "size": 569124065
       },
       {
         "uid": "0a6548e4-0481-433c-914a-361bed6e4482",
@@ -2874,121 +3437,146 @@
           {
             "uid": "be41fa25-15fe-4dac-82f8-56159e8d32be",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22753225
           },
           {
             "uid": "85502918-187e-4fe7-8517-b43a2f19aac8",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22754095
           },
           {
             "uid": "c52e9564-ee89-49bd-905e-230829566869",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22753225
           },
           {
             "uid": "cd507c9f-bbc5-434f-8558-2afbc1d5072c",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754095
           },
           {
             "uid": "dbb39a5e-40bc-4f5a-9082-b4044c90dd86",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22753993
           },
           {
             "uid": "ceb6cea6-88d0-4f34-8636-9bc362537688",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22753273
           },
           {
             "uid": "32d12442-c9a8-4847-816f-affbfce431e2",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22754041
           },
           {
             "uid": "f8a82bbd-7532-4afc-886b-fbd6d6d6b273",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22753273
           },
           {
             "uid": "2a0cefab-8440-4e60-aca8-e7987952785c",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22754041
           },
           {
             "uid": "96c7a311-45fe-4110-8d1f-7acad2b89973",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22754425
           },
           {
             "uid": "7016c73b-ef39-458e-bf2a-64f0e37207a0",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754377
           },
           {
             "uid": "aaa4d52e-23c8-401c-a8db-2c4db36df098",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22754092
           },
           {
             "uid": "827599af-e58c-454a-9e07-48d17b4e4be8",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22754041
           },
           {
             "uid": "a6177425-e8ed-4f75-8da6-3a5545ebda85",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22754377
           },
           {
             "uid": "b5c17c37-7344-40bf-a282-a861bb222a39",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22752505
           },
           {
             "uid": "e4518400-d4c7-4446-a4fa-ddb66062253b",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22752559
           },
           {
             "uid": "578b7e67-2bcc-4e08-9cdd-fa1b1464fd1f",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22752121
           },
           {
             "uid": "0ac0c99e-460d-4cd6-bdaf-c26f9788ce1c",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22752121
           },
           {
             "uid": "d26c005a-2b36-4e47-b4e8-54ee1fb57e4f",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22754425
           },
           {
             "uid": "dcd3d5da-5bd7-429e-83b0-e8d0cc9fcc0e",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22754425
           },
           {
             "uid": "84f3fe4b-5fb8-4960-9e34-64db192b02ac",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22754479
           },
           {
             "uid": "28ee6810-6e8c-4bb7-b972-0db9032f5101",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22754377
           },
           {
             "uid": "e088a9ba-3f80-4bc0-8faf-bb049cc62738",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22754336
           }
-        ]
+        ],
+        "size": 523335921
       }
-    ]
+    ],
+    "size": 2324312191
   },
   {
     "uid": "ddcb2963-0b6a-416e-b7c6-5183f39fd06d",
@@ -3001,129 +3589,155 @@
           {
             "uid": "b5279004-8de2-4cb2-90f2-e2dc9342ca26",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 45473533
           },
           {
             "uid": "2dd853b1-3709-4096-bd7c-f7de2927e7c9",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22736125
           },
           {
             "uid": "430d7e6d-4f40-44c9-98f7-06c4056b5100",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22737222
           },
           {
             "uid": "8f4bcbf5-5eb2-48cc-92ff-4bccfdb9c876",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22754502
           },
           {
             "uid": "0076decf-33ee-4e25-996b-1084ae36ae66",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22738758
           },
           {
             "uid": "bd2655a5-60c9-48d2-8999-2b9a40d94b38",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22738758
           },
           {
             "uid": "18db0eaf-fa0b-431a-9034-ebc35c08cb71",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22736838
           },
           {
             "uid": "cfeb7fbf-4e00-4537-9dcb-1d3021e7231b",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22754502
           },
           {
             "uid": "03b1880d-134e-4d4a-9645-41b53fca658c",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22736070
           },
           {
             "uid": "33433dd9-7dcf-4f91-bc74-7c93ee8c5fed",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22736783
           },
           {
             "uid": "67ad51ff-8f52-4b8b-929d-b1fbcd9124c7",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22754502
           },
           {
             "uid": "f1025f9c-76f6-44fb-bf2d-971ce923e95d",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22738758
           },
           {
             "uid": "546b231e-75e4-4a63-8f7d-19e20e41a44b",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 22746054
           },
           {
             "uid": "7410f616-7bd2-438c-a2df-c95a3f4a2b1f",
             "name": "e14",
-            "children": null
+            "children": null,
+            "size": 22762566
           },
           {
             "uid": "b3f7f6c7-b476-447f-9b8d-c74e84b7bda1",
             "name": "e15",
-            "children": null
+            "children": null,
+            "size": 22746822
           },
           {
             "uid": "de89c155-486a-481a-a58e-5c7ce5656db4",
             "name": "e16",
-            "children": null
+            "children": null,
+            "size": 22746054
           },
           {
             "uid": "23b189fa-ace2-4081-a770-519f46743b9a",
             "name": "e17",
-            "children": null
+            "children": null,
+            "size": 22762621
           },
           {
             "uid": "9d2342f3-2086-401f-aa51-64288e784937",
             "name": "e18",
-            "children": null
+            "children": null,
+            "size": 22746822
           },
           {
             "uid": "7496d716-3755-479e-831e-5a8dbc0c9e27",
             "name": "e19",
-            "children": null
+            "children": null,
+            "size": 22746822
           },
           {
             "uid": "a3d49634-8543-407b-a974-959419935130",
             "name": "e20",
-            "children": null
+            "children": null,
+            "size": 22754447
           },
           {
             "uid": "6b4dc04a-f6b2-42df-8174-b23f8bb80164",
             "name": "e21",
-            "children": null
+            "children": null,
+            "size": 22738648
           },
           {
             "uid": "7834d928-b4e2-4b40-a8ee-23f0046fe5b1",
             "name": "e22",
-            "children": null
+            "children": null,
+            "size": 22746877
           },
           {
             "uid": "0170fff2-492f-4fb6-8787-feb0a96f1398",
             "name": "e23",
-            "children": null
+            "children": null,
+            "size": 22762566
           },
           {
             "uid": "4195cf0a-ddfb-4a77-8492-a707c7d407bc",
             "name": "e24",
-            "children": null
+            "children": null,
+            "size": 22746767
           },
           {
             "uid": "2104dc82-2367-4e0d-bf6e-70895ac7dcbd",
             "name": "e25",
-            "children": null
+            "children": null,
+            "size": 22737057
           }
-        ]
+        ],
+        "size": 591380474
       },
       {
         "uid": "afd12060-3f64-4a70-a374-667e9a4fd09d",
@@ -3132,71 +3746,86 @@
           {
             "uid": "7b8f1446-b8e5-486c-81e4-e715e928dfc2",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22722107
           },
           {
             "uid": "78f71df4-a43e-47ab-9b27-26ef86edb47f",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22722224
           },
           {
             "uid": "f06c9edc-843a-4948-bf2f-e0374f12e639",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22721325
           },
           {
             "uid": "ad7e3ec4-ae44-4577-abd8-f2c7814a5730",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22723009
           },
           {
             "uid": "591ac5a8-e1f2-4624-8321-6f434c94e216",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22722149
           },
           {
             "uid": "01fd362b-9bf2-44d7-98cb-941e1f47d7be",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22721331
           },
           {
             "uid": "1f60665a-5fe7-462a-9c13-f1bfa214bdee",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22723015
           },
           {
             "uid": "6fcea84f-4b18-40f2-947f-9cfbf6f90452",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22722188
           },
           {
             "uid": "100616e4-048e-459f-8fdd-e4c4235573b8",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22721407
           },
           {
             "uid": "692ac730-ac66-4c66-a0c1-facb15f5e308",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22722997
           },
           {
             "uid": "f3231812-8f00-4fe1-b04c-a93f038c1f06",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22723400
           },
           {
             "uid": "a62833f2-d8c4-4a67-be5c-b43b13bf522f",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22722198
           },
           {
             "uid": "913f2ea2-3e27-4087-bc57-0c8260be951f",
             "name": "e13",
-            "children": null
+            "children": null,
+            "size": 23043211
           }
-        ]
+        ],
+        "size": 295710561
       }
-    ]
+    ],
+    "size": 887091035
   },
   {
     "uid": "3f5b63e8-b331-4d22-bd84-dcca3e59de65",
@@ -3209,66 +3838,80 @@
           {
             "uid": "9fd4edac-0225-43ef-bc0f-60a9752446ac",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "2e80e441-f387-4024-8884-79910b8aacf7",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 23449196
           },
           {
             "uid": "7d2414fb-fe6d-48e5-ab5a-1b72e514aa4c",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "d82f1613-d626-4e71-ab30-866775c37531",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "ed8abb42-69b3-46f2-936b-b28028efad79",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "a878851d-b224-4e73-9e8c-9b944219a2d8",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "3a4bc1bf-f4fa-4b61-903f-abc588e63f00",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 23449196
           },
           {
             "uid": "20009323-0e09-4d91-8679-7b3a7e76a438",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "aa266d07-bff8-4478-b207-d46aadd731cd",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "f831edfd-4966-4313-9aa2-174aa9ba6be5",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "6de3ced2-ca1d-4657-9732-c04b6e4acf72",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 23465708
           },
           {
             "uid": "ae0009cc-c4ae-4fa7-bb86-e7da479cef6e",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 23465708
           }
-        ]
+        ],
+        "size": 281555472
       }
-    ]
+    ],
+    "size": 281555472
   },
   {
     "uid": "29d3369e-0f25-40d1-b44f-66b658662082",
@@ -3281,65 +3924,79 @@
           {
             "uid": "80c69225-09be-4fea-98a8-a8fab49302f4",
             "name": "e1",
-            "children": null
+            "children": null,
+            "size": 22721521
           },
           {
             "uid": "b5a575fc-cfb5-4c58-a78c-61ae80a6b6aa",
             "name": "e2",
-            "children": null
+            "children": null,
+            "size": 22722289
           },
           {
             "uid": "016a6968-7c77-4035-8701-4f5adc45c781",
             "name": "e3",
-            "children": null
+            "children": null,
+            "size": 22721521
           },
           {
             "uid": "b2a95610-a0aa-462f-926b-4f9acd0eeaa4",
             "name": "e4",
-            "children": null
+            "children": null,
+            "size": 22721521
           },
           {
             "uid": "e48028fa-906a-4195-8c62-bd4dcd0c808e",
             "name": "e5",
-            "children": null
+            "children": null,
+            "size": 22722673
           },
           {
             "uid": "9ae8fd1b-9c4e-4788-97dc-f642a3f3c5a4",
             "name": "e6",
-            "children": null
+            "children": null,
+            "size": 22722289
           },
           {
             "uid": "b473de90-5b5c-4795-9e25-8cda33f8fdaf",
             "name": "e7",
-            "children": null
+            "children": null,
+            "size": 22722289
           },
           {
             "uid": "85e56165-8d15-47c4-a9d4-c4ba17a46b64",
             "name": "e8",
-            "children": null
+            "children": null,
+            "size": 22722673
           },
           {
             "uid": "f53023d0-6894-4448-ac0b-c7a33e08fcd0",
             "name": "e9",
-            "children": null
+            "children": null,
+            "size": 22722289
           },
           {
             "uid": "b04bd9e5-f115-4b94-8adc-6c8dfae1fc45",
             "name": "e10",
-            "children": null
+            "children": null,
+            "size": 22722289
           },
           {
             "uid": "bb97ef57-0462-4613-b851-d14a6d78d463",
             "name": "e11",
-            "children": null
+            "children": null,
+            "size": 22721521
           },
           {
             "uid": "861ed3a0-9514-4b6e-b38a-6745536230ba",
             "name": "e12",
-            "children": null
+            "children": null,
+            "size": 22721524
           }
-        ]
+        ],
+        "size": 272664399
       }
-    ]
+    ],
+    "size": 272664399
   }
 ]

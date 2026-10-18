@@ -62,7 +62,12 @@ typealias Time = Long
 typealias Uid = String
 
 @Serializable
-data class MediaItem(val uid: Uid, val name: String, val children: List<MediaItem>?) {
+data class MediaItem(
+    val uid: Uid,
+    val name: String,
+    val children: List<MediaItem>?,
+    val size: Long,
+) {
     fun sequence(stack: MutableList<MediaItem> = mutableListOf()): Sequence<List<MediaItem>> {
         val item = this
         return sequence {
