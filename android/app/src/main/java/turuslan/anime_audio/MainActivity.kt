@@ -13,8 +13,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.ktor.client.HttpClient
@@ -59,13 +62,14 @@ val json = Json.Default
 
 typealias Time = Long
 typealias Uid = String
+typealias Size = Long
 
 @Serializable
 data class MediaItem(
     val uid: Uid,
     val name: String,
     val children: List<MediaItem>?,
-    val size: Long,
+    val size: Size,
 ) {
     fun sequence(stack: MutableList<MediaItem> = mutableListOf()): Sequence<List<MediaItem>> {
         val item = this
@@ -135,6 +139,15 @@ data class MediaRoot(
 
 var itemsJson = listOf<MediaItem>()
 
+fun mediaItemByUid(uid: Uid): MediaItem {
+    fun find(items: List<MediaItem>): MediaItem? {
+        return items.asSequence()
+            .map { if (it.uid == uid) it else it.children?.let { children -> find(children) } }
+            .find { it != null }
+    }
+    return find(itemsJson)!!
+}
+
 @Serializable
 data class ApiRequest(val name: String, val args: List<JsonElement>)
 
@@ -181,9 +194,21 @@ fun UiHomeList(label: String, items: State<List<HomeItem>>, onClick: (HomeItem) 
 }
 
 @Composable
+fun cacheSize(uid: Uid): State<Pair<Size, Size>> {
+    val context = LocalContext.current
+    val mediaCache = remember { MediaCache.get(context) }
+    val (size, unsubscribe) = remember(uid) { mediaCache.subscribeSize(uid) }
+    DisposableEffect(unsubscribe) {
+        onDispose { unsubscribe() }
+    }
+    return size.collectAsState()
+}
+
+@Composable
 fun UiHome(modifier: Modifier = Modifier) {
     val selected = remember { mutableStateOf<HomeItem?>(null) }
     val rootUid = selected.value?.let { it.stack[0].first }
+    val playUid = selected.value?.stack?.last()?.first
     val home = remember { mutableStateOf(listOf<HomeItem>()) }
     val listListening = remember { derivedStateOf { home.value.filter { it.listening() } } }
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
@@ -227,6 +252,9 @@ fun UiHome(modifier: Modifier = Modifier) {
                     .padding(8.dp)
             ) {
                 Text(selected.stack.joinToString(" / ") { it.second })
+
+                val size = cacheSize(playUid!!)
+                Text("cache: ${size.value.first}/${size.value.second}")
                 // TODO: player
             }
         }
