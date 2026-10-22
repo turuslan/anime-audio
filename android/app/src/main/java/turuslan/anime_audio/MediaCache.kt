@@ -1,25 +1,30 @@
 package turuslan.anime_audio
 
 import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.io.path.div
 
 typealias SizeAndTotal = Pair<Size, Size>
 
 class MediaCache(val context: Context) {
-    val sizeCache = mutableMapOf<Uid, SizeAndTotal>()
-    fun getSize(uid: Uid): SizeAndTotal {
+    private val sizeCache = mutableMapOf<Uid, MutableStateFlow<SizeAndTotal>>()
+    private var loading: Pair<Uid, Job>? = null
+
+    fun getSize(uid: Uid): MutableStateFlow<SizeAndTotal> {
         return sizeCache.getOrPut(uid) {
-            Pair(
-                File(mediaPath(uid)).length(),
-                mediaItemByUid(uid).size
+            MutableStateFlow(
+                Pair(
+                    File(mediaPath(uid)).length(),
+                    mediaItemByUid(uid).size
+                )
             )
         }
     }
-
-    val sizeFlows = mutableMapOf<Uid, MutableList<MutableStateFlow<SizeAndTotal>>>()
 
     fun mediaPath(uid: Uid): String {
         val path = context.externalCacheDir!!.toPath() / "media" / "$uid.mp3"
@@ -36,11 +41,23 @@ class MediaCache(val context: Context) {
         }
     }
 
-    fun subscribeSize(uid: Uid): Pair<StateFlow<Pair<Size, Size>>, () -> Unit> {
-        val flow = MutableStateFlow(getSize(uid))
-        sizeFlows.getOrPut(uid) { mutableListOf() }.add(flow)
-        return Pair(flow) {
-            sizeFlows[uid]?.remove(flow)
+    fun loadNow(uid: Uid, scope: CoroutineScope) {
+        loading?.let {
+            if (it.first == uid) {
+                return
+            }
+            it.second.cancel()
+            loading = null
         }
+        loading = Pair(uid, scope.launch { asyncLoad(uid) })
+    }
+
+    private suspend fun asyncLoad(uid: Uid) {
+        val state = getSize(uid)
+        for (i in (state.value.first..<state.value.second).step(100000)) {
+            delay(100L)
+            state.value = state.value.copy(first = i)
+        }
+        state.value = state.value.copy(first = state.value.second)
     }
 }
