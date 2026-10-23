@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -27,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -155,25 +155,28 @@ data class ApiRequest(val name: String, val args: List<JsonElement>)
 data class ApiResponse<T>(val result: T)
 
 class RawApi(val url: String) {
-    val client = HttpClient(io.ktor.client.engine.cio.CIO)
-
     suspend inline fun <reified T> call(name: String, args: List<JsonElement>): T {
-        val res = client.post(url) {
+        val res = httpClient.post(url) {
             setBody(json.encodeToString(ApiRequest(name, args)))
         }
         return json.decodeFromString<ApiResponse<T>>(res.bodyAsText()).result
     }
 }
 
-suspend fun apiHome(): List<HomeItem> {
-    val api = RawApi("http://192.168.0.100:3001/api")
-    val roots =
-        api.call<List<IDbMediaRoot>>("syncTime", listOf(json.encodeToJsonElement(listOf<String>())))
-            .associateBy { it.rootUid }
-    return itemsJson.map {
+// TODO: sync writes to db, then db returns combined result
+suspend fun apiHome(server: String): Result<List<HomeItem>> {
+    val api = RawApi("http://$server/api")
+    val roots = try {
+        api.call<List<IDbMediaRoot>>(
+            "syncTime", listOf(json.encodeToJsonElement(listOf<String>()))
+        )
+    } catch (e: java.io.IOException) {
+        return Result.failure(e)
+    }.associateBy { it.rootUid }
+    return Result.success(itemsJson.map {
         val root = roots[it.uid]
         MediaRoot(root?.lastItemUid, root?.lastItemTime, root?.lastListenTime, it).home()
-    }
+    })
 }
 
 @Composable
@@ -187,14 +190,16 @@ fun UiHomeList(label: String, items: State<List<HomeItem>>, onClick: (HomeItem) 
                 modifier = Modifier
                     .padding(start = 16.dp)
                     .borderTopBottom(Color(0xffe0e0e0), true, true)
-                    .clickable { onClick(item) }
-            )
+                    .clickable { onClick(item) })
         }
     }
 }
 
 @Composable
 fun UiHome(modifier: Modifier = Modifier) {
+    // TODO
+    val server = "192.168.0.100:3001"
+
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val mediaCache = remember { MediaCache.get(context) }
@@ -218,7 +223,11 @@ fun UiHome(modifier: Modifier = Modifier) {
     }
 
     LaunchedEffect(Unit) {
-        home.value = apiHome()
+        mediaCache.server = server
+    }
+    LaunchedEffect(Unit) {
+        // TODO: retry when server online
+        apiHome(server).getOrNull()?.let { home.value = it }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
         val first = listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
@@ -249,7 +258,14 @@ fun UiHome(modifier: Modifier = Modifier) {
                 Text(selected.stack.joinToString(" / ") { it.second })
 
                 val size = remember(playUid) { mediaCache.getSize(playUid!!) }.collectAsState()
-                Text("cache: ${100 * size.value.first / size.value.second}%")
+                fun mb(n: Size) = "${n.shr(20)}mb"
+                Text(
+                    "cache: ${100 * size.value.first / size.value.second}% ${mb(size.value.first)}/${
+                        mb(
+                            size.value.second
+                        )
+                    }"
+                )
                 // TODO: player
             }
         }

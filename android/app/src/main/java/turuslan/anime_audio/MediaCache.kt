@@ -1,9 +1,14 @@
 package turuslan.anime_audio
 
 import android.content.Context
+import io.ktor.client.HttpClient
+import io.ktor.client.request.header
+import io.ktor.client.request.prepareGet
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.http.HttpHeaders
+import io.ktor.utils.io.readAvailable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
@@ -11,16 +16,18 @@ import kotlin.io.path.div
 
 typealias SizeAndTotal = Pair<Size, Size>
 
+val httpClient = HttpClient(io.ktor.client.engine.cio.CIO)
+
 class MediaCache(val context: Context) {
     private val sizeCache = mutableMapOf<Uid, MutableStateFlow<SizeAndTotal>>()
     private var loading: Pair<Uid, Job>? = null
+    var server: String? = null
 
     fun getSize(uid: Uid): MutableStateFlow<SizeAndTotal> {
         return sizeCache.getOrPut(uid) {
             MutableStateFlow(
                 Pair(
-                    File(mediaPath(uid)).length(),
-                    mediaItemByUid(uid).size
+                    File(mediaPath(uid)).length(), mediaItemByUid(uid).size
                 )
             )
         }
@@ -42,22 +49,48 @@ class MediaCache(val context: Context) {
     }
 
     fun loadNow(uid: Uid, scope: CoroutineScope) {
+        if (server == null) {
+            return
+        }
         loading?.let {
-            if (it.first == uid) {
-                return
+            if (it.second.isActive) {
+                if (it.first == uid) {
+                    return
+                }
+                it.second.cancel()
             }
-            it.second.cancel()
             loading = null
         }
         loading = Pair(uid, scope.launch { asyncLoad(uid) })
     }
 
     private suspend fun asyncLoad(uid: Uid) {
-        val state = getSize(uid)
-        for (i in (state.value.first..<state.value.second).step(100000)) {
-            delay(100L)
-            state.value = state.value.copy(first = i)
+        if (server == null) {
+            return
         }
-        state.value = state.value.copy(first = state.value.second)
+        val state = getSize(uid)
+        var offset = state.value.first
+        val total = state.value.second
+        val url = "http://$server/media/$uid.mp3"
+        try {
+            httpClient.prepareGet(url) {
+                header(HttpHeaders.Range, "bytes=$offset-$total")
+            }.execute { res ->
+                // TODO: is range supported?
+                val body = res.bodyAsChannel()
+                val buffer = ByteArray(1.shl(20))
+                while (!body.isClosedForRead) {
+                    val n = body.readAvailable(buffer)
+                    if (n == -1) break
+                    if (offset + n > total) break
+                    val chunk = buffer.slice(0..<n)
+                    // TODO: write queue
+                    offset += n
+                    state.value = state.value.copy(first = offset)
+                }
+            }
+        } catch (e: java.io.IOException) {
+        }
+        // TODO: completed?
     }
 }
