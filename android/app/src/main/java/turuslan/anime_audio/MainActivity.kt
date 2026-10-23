@@ -189,6 +189,7 @@ fun UiHomeList(label: String, items: State<List<HomeItem>>, onClick: (HomeItem) 
                 if (brief) item.stack[0].second else item.stack.joinToString(" / ") { it.second },
                 modifier = Modifier
                     .padding(start = 16.dp)
+                    .fillMaxWidth()
                     .borderTopBottom(Color(0xffe0e0e0), true, true)
                     .clickable { onClick(item) })
         }
@@ -252,6 +253,7 @@ fun UiHome(modifier: Modifier = Modifier) {
         selected.value?.let { selected ->
             Column(
                 modifier = Modifier
+                    .fillMaxWidth()
                     .borderTopBottom(Color(0xff000000), true, false)
                     .padding(8.dp)
             ) {
