@@ -16,10 +16,22 @@ function cmpk<T>(f: (x: T) => number | string) {
   return (a: T, b: T) => cmp(f(a), f(b));
 }
 
+function updateSize(items: MediaItem | MediaItem[]): number {
+  if (Array.isArray(items)) {
+    return items.reduce((size, item) => size + updateSize(item), 0);
+  }
+  const item = items;
+  item.size = item.children === null
+    ? Deno.statSync(mediaPath(item.uid)).size
+    : updateSize(item.children);
+  return item.size;
+}
+
 export function modifyItemsJson(f: (roots: MediaItem[]) => void) {
   const text1 = Deno.readTextFileSync(items_json_path);
   const roots = JSON.parse(text1);
   f(roots);
+  updateSize(roots);
   const text2 = JSON.stringify(roots, null, 2) + "\n";
   if (text2 === text1) return console.info("no changes");
   Deno.writeTextFileSync(items_json_path, text2);
@@ -83,4 +95,8 @@ export function at(roots: MediaItem[], name: string): At {
       return this;
     },
   };
+}
+
+if (import.meta.main) {
+  modifyItemsJson(() => {});
 }
