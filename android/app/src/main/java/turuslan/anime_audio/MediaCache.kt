@@ -8,6 +8,7 @@ import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.HttpHeaders
 import io.ktor.utils.io.readAvailable
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -52,6 +53,7 @@ class MediaCache(val context: Context) {
         if (server == null) {
             return
         }
+        val last = loading?.second
         loading?.let {
             if (it.second.isActive) {
                 if (it.first == uid) {
@@ -61,7 +63,10 @@ class MediaCache(val context: Context) {
             }
             loading = null
         }
-        loading = Pair(uid, scope.launch { asyncLoad(uid) })
+        loading = Pair(uid, scope.launch(Dispatchers.IO) {
+            last?.join()
+            asyncLoad(uid)
+        })
     }
 
     private suspend fun asyncLoad(uid: Uid) {
