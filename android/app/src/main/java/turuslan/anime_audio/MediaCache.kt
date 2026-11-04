@@ -53,6 +53,10 @@ class MediaCache(val context: Context) {
         if (server == null) {
             return
         }
+        val state = getSize(uid)
+        if (state.value.first >= state.value.second) {
+            return
+        }
         val last = loading?.second
         loading?.let {
             if (it.second.isActive) {
@@ -76,6 +80,9 @@ class MediaCache(val context: Context) {
         val state = getSize(uid)
         var offset = state.value.first
         val total = state.value.second
+        if (offset >= total) {
+            return
+        }
         val url = "http://$server/media/$uid.mp3"
         try {
             httpClient.prepareGet(url) {
