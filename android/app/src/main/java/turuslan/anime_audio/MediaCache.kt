@@ -13,9 +13,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Path
+import kotlin.io.path.createParentDirectories
 import kotlin.io.path.div
 
 typealias SizeAndTotal = Pair<Size, Size>
+
+fun sizeReady(size: SizeAndTotal) = size.first == size.second
 
 val httpClient = HttpClient(io.ktor.client.engine.cio.CIO)
 
@@ -28,15 +33,14 @@ class MediaCache(val context: Context) {
         return sizeCache.getOrPut(uid) {
             MutableStateFlow(
                 Pair(
-                    File(mediaPath(uid)).length(), mediaItemByUid(uid).size
+                    File(mediaPath(uid).toString()).length(), mediaItemByUid(uid).size
                 )
             )
         }
     }
 
-    fun mediaPath(uid: Uid): String {
-        val path = context.externalCacheDir!!.toPath() / "media" / "$uid.mp3"
-        return path.toString()
+    fun mediaPath(uid: Uid): Path {
+        return context.externalCacheDir!!.toPath() / "media" / "$uid.mp3"
     }
 
     companion object {
@@ -54,9 +58,10 @@ class MediaCache(val context: Context) {
             return
         }
         val state = getSize(uid)
-        if (state.value.first >= state.value.second) {
+        if (sizeReady(state.value)) {
             return
         }
+        assert(state.value.first <= state.value.second)
         val last = loading?.second
         loading?.let {
             if (it.second.isActive) {
@@ -78,11 +83,10 @@ class MediaCache(val context: Context) {
             return
         }
         val state = getSize(uid)
+        assert(!sizeReady(state.value))
         var offset = state.value.first
         val total = state.value.second
-        if (offset >= total) {
-            return
-        }
+        val path = mediaPath(uid).createParentDirectories()
         val url = "http://$server/media/$uid.mp3"
         try {
             httpClient.prepareGet(url) {
@@ -91,18 +95,24 @@ class MediaCache(val context: Context) {
                 // TODO: is range supported?
                 val body = res.bodyAsChannel()
                 val buffer = ByteArray(1.shl(20))
-                while (!body.isClosedForRead) {
-                    val n = body.readAvailable(buffer)
-                    if (n == -1) break
-                    if (offset + n > total) break
-                    val chunk = buffer.slice(0..<n)
-                    // TODO: write queue
-                    offset += n
-                    state.value = state.value.copy(first = offset)
+                FileOutputStream(File(path.toString()), true).use { file ->
+                    while (!body.isClosedForRead) {
+                        val n = body.readAvailable(buffer)
+                        if (n == -1) break
+                        if (offset + n > total) break
+                        file.write(buffer, 0, n)
+                        offset += n
+                        state.value = state.value.copy(first = offset)
+                    }
                 }
             }
         } catch (e: java.io.IOException) {
+            // TODO: error ui
         }
         // TODO: completed?
+    }
+
+    fun mediaItem(uid: Uid): androidx.media3.common.MediaItem {
+        return androidx.media3.common.MediaItem.fromUri(mediaPath(uid).toUri().toString())
     }
 }
