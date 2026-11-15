@@ -21,7 +21,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -237,21 +239,18 @@ enum class PlayerState {
 }
 
 @Composable
-fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) {
+fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val mediaCache = MediaCache.get(context)
 
-    val state = remember { mutableStateOf(PlayerState.CacheMiss) }
+    val player = remember { ExoPlayer.Builder(context).build() }
+    val size = remember { mediaCache.getSize(playUid) }.collectAsState()
+    val state =
+        remember { mutableStateOf(if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss) }
     val playerDuration = remember { mutableStateOf<Long?>(null) }
-    val player = remember(playUid) { ExoPlayer.Builder(context).build() }
-    val size = remember(playUid) { mediaCache.getSize(playUid) }.collectAsStateFix()
 
-    LaunchedEffect(playUid) {
-        state.value = if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss
-        playerDuration.value = null
-    }
-    DisposableEffect(playUid) {
+    DisposableEffect(Unit) {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(playing: Boolean) {
                 state.value = if (playing) PlayerState.Playing else PlayerState.Paused
@@ -266,12 +265,12 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) {
         player.addListener(listener)
         onDispose { player.removeListener(listener) }
     }
-    LaunchedEffect(playUid, state.value, size.value) {
+    LaunchedEffect(state.value, size.value) {
         if (state.value == PlayerState.CacheLoading && sizeReady(size.value)) {
             state.value = PlayerState.CacheReady
         }
     }
-    LaunchedEffect(playUid, state.value) {
+    LaunchedEffect(state.value) {
         when (state.value) {
             PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope)
             PlayerState.CacheReady -> {
