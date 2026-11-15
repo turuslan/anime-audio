@@ -246,8 +246,9 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
 
     val player = remember { ExoPlayer.Builder(context).build() }
     val size = remember { mediaCache.getSize(playUid) }.collectAsState()
+    val initState = { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
     val state =
-        remember { mutableStateOf(if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss) }
+        remember { mutableStateOf(initState()) }
     val playerDuration = remember { mutableStateOf<Long?>(null) }
 
     DisposableEffect(Unit) {
@@ -265,14 +266,13 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
         player.addListener(listener)
         onDispose { player.removeListener(listener) }
     }
-    LaunchedEffect(state.value, size.value) {
-        if (state.value == PlayerState.CacheLoading && sizeReady(size.value)) {
-            state.value = PlayerState.CacheReady
-        }
-    }
     LaunchedEffect(state.value) {
         when (state.value) {
-            PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope)
+            PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope) {
+                assert(state.value == PlayerState.CacheLoading)
+                state.value = initState()
+            }
+
             PlayerState.CacheReady -> {
                 player.setMediaItem(mediaCache.mediaItem(playUid), playTime.value)
                 player.prepare()

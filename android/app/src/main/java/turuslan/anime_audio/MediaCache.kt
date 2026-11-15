@@ -10,8 +10,10 @@ import io.ktor.utils.io.readAvailable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.file.Path
@@ -53,7 +55,7 @@ class MediaCache(val context: Context) {
         }
     }
 
-    fun loadNow(uid: Uid, scope: CoroutineScope) {
+    fun loadNow(uid: Uid, scope: CoroutineScope, after: () -> Unit) {
         if (server == null) {
             return
         }
@@ -72,9 +74,10 @@ class MediaCache(val context: Context) {
             }
             loading = null
         }
-        loading = Pair(uid, scope.launch(Dispatchers.IO) {
-            last?.join()
-            asyncLoad(uid)
+        loading = Pair(uid, scope.launch {
+            last?.let { withContext(NonCancellable) { it.join() } }
+            withContext(Dispatchers.IO) { asyncLoad(uid) }
+            after()
         })
     }
 
