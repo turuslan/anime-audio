@@ -344,6 +344,16 @@ fun UiHome(modifier: Modifier = Modifier) {
     val selected = remember { mutableStateOf<HomeItem?>(null) }
     val playTime = remember { mutableLongStateOf(0) }
     LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
+    LaunchedEffect(home.value) {
+        selected.value?.let { root ->
+            home.value.find {
+                it.rootUid == root.rootUid && (it.lastListenTime ?: 0) > (root.lastListenTime ?: 0)
+            }?.let {
+                selected.value = it
+                playTime.longValue = it.time
+            }
+        }
+    }
 
     fun updateTime() {
         // TODO
@@ -363,7 +373,6 @@ fun UiHome(modifier: Modifier = Modifier) {
         dbRoots.value = roots1
         apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
             dbRoots.value = db.syncTimeMerge(roots1, roots2)
-            // TODO: update time for UiPlayer state==CacheReady
         }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
