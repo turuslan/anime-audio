@@ -143,7 +143,15 @@ data class IDbMediaRoot(
     val lastItemUid: Uid,
     val lastItemTime: Time?,
     val lastListenTime: Time,
-)
+) {
+    constructor(db: DbMediaRoot) : this(
+        db.rootUid, db.lastItemUid, db.lastItemTime, db.lastListenTime
+    )
+
+    fun db() = DbMediaRoot(
+        rootUid, lastItemUid, lastItemTime, lastListenTime
+    )
+}
 
 data class MediaRoot(
     val lastItemUid: Uid?,
@@ -202,16 +210,16 @@ class RawApi(val url: String) {
 }
 
 // TODO: sync writes to db, then db returns combined result
-suspend fun apiHome(server: String): Result<List<IDbMediaRoot>> {
+suspend fun apiSyncTime(server: String, roots: List<DbMediaRoot>): Result<List<DbMediaRoot>> {
     val api = RawApi("http://$server/api")
     return Result.runCatching {
         api.call<List<IDbMediaRoot>>(
-            "syncTime", listOf(json.encodeToJsonElement(listOf<String>()))
-        )
+            "syncTime", listOf(json.encodeToJsonElement(roots.map { IDbMediaRoot(it) }))
+        ).map { it.db() }
     }
 }
 
-fun getHomeItems(roots: List<IDbMediaRoot>): List<HomeItem> {
+fun getHomeItems(roots: List<DbMediaRoot>): List<HomeItem> {
     val roots = roots.associateBy { it.rootUid }
     return itemsJson.map {
         val root = roots[it.uid]
@@ -327,7 +335,8 @@ fun UiHome(modifier: Modifier = Modifier) {
     val mediaCache = remember { MediaCache.get(context) }
 
     val scroll = rememberScrollState()
-    val home = remember { mutableStateOf(getHomeItems(listOf())) }
+    val dbRoots = remember { mutableStateOf<List<DbMediaRoot>>(listOf()) }
+    val home = remember { derivedStateOf { getHomeItems(dbRoots.value) } }
     val listListening = remember { derivedStateOf { home.value.filter { it.listening() } } }
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
     val listCompleted = remember { derivedStateOf { home.value.filter { it.completed } } }
@@ -350,9 +359,12 @@ fun UiHome(modifier: Modifier = Modifier) {
         mediaCache.server = server
     }
     LaunchedEffect(Unit) {
-        // TODO: db
-        // TODO: retry when server online
-        apiHome(server).getOrNull()?.let { home.value = getHomeItems(it) }
+        val roots1 = db.dao.mediaRoots()
+        dbRoots.value = roots1
+        apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
+            dbRoots.value = db.syncTimeMerge(roots1, roots2)
+            // TODO: update time for UiPlayer state==CacheReady
+        }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
         val first = listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
@@ -391,6 +403,8 @@ class MainActivity : ComponentActivity() {
 
         itemsJson = json.decodeFromString(
             resources.openRawResource(R.raw.items).bufferedReader().use { it.readText() })
+
+        if (_db == null) _db = Db(applicationContext)
 
         enableEdgeToEdge()
         setContent {
