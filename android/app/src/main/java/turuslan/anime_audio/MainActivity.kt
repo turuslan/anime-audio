@@ -202,19 +202,21 @@ class RawApi(val url: String) {
 }
 
 // TODO: sync writes to db, then db returns combined result
-suspend fun apiHome(server: String): Result<List<HomeItem>> {
+suspend fun apiHome(server: String): Result<List<IDbMediaRoot>> {
     val api = RawApi("http://$server/api")
-    val roots = try {
+    return Result.runCatching {
         api.call<List<IDbMediaRoot>>(
             "syncTime", listOf(json.encodeToJsonElement(listOf<String>()))
         )
-    } catch (e: java.io.IOException) {
-        return Result.failure(e)
-    }.associateBy { it.rootUid }
-    return Result.success(itemsJson.map {
+    }
+}
+
+fun getHomeItems(roots: List<IDbMediaRoot>): List<HomeItem> {
+    val roots = roots.associateBy { it.rootUid }
+    return itemsJson.map {
         val root = roots[it.uid]
         MediaRoot(root?.lastItemUid, root?.lastItemTime, root?.lastListenTime, it).home()
-    })
+    }
 }
 
 @Composable
@@ -247,8 +249,7 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
     val player = remember { ExoPlayer.Builder(context).build() }
     val size = remember { mediaCache.getSize(playUid) }.collectAsState()
     val initState = { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
-    val state =
-        remember { mutableStateOf(initState()) }
+    val state = remember { mutableStateOf(initState()) }
     val playerDuration = remember { mutableStateOf<Long?>(null) }
 
     DisposableEffect(Unit) {
@@ -326,7 +327,7 @@ fun UiHome(modifier: Modifier = Modifier) {
     val mediaCache = remember { MediaCache.get(context) }
 
     val scroll = rememberScrollState()
-    val home = remember { mutableStateOf(listOf<HomeItem>()) }
+    val home = remember { mutableStateOf(getHomeItems(listOf())) }
     val listListening = remember { derivedStateOf { home.value.filter { it.listening() } } }
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
     val listCompleted = remember { derivedStateOf { home.value.filter { it.completed } } }
@@ -349,8 +350,9 @@ fun UiHome(modifier: Modifier = Modifier) {
         mediaCache.server = server
     }
     LaunchedEffect(Unit) {
+        // TODO: db
         // TODO: retry when server online
-        apiHome(server).getOrNull()?.let { home.value = it }
+        apiHome(server).getOrNull()?.let { home.value = getHomeItems(it) }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
         val first = listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
