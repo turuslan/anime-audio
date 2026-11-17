@@ -36,8 +36,14 @@ export default function Home() {
   }, [apiHome.v.or(null!)]);
   useEffect(() => {
     if (state.selected !== null) return;
-    const selected = listListening[0] ?? listNew[0] ?? listCompleted[0] ?? null;
-    if (selected === null) return;
+    const selected = listListening.reduce(
+      (x1, x2) => (x1.lastListenTime ?? 0) > (x2.lastListenTime ?? 0) ? x1 : x2,
+      listListening[0],
+    ) ??
+      listListening[0] ?? listNew[0] ?? listCompleted[0] ?? null;
+    if (selected === null) {
+      return;
+    }
     onHomeItemClick(selected);
   }, [rootUid, listListening, listNew, listCompleted]);
 

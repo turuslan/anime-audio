@@ -376,8 +376,9 @@ fun UiHome(modifier: Modifier = Modifier) {
         }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
-        val first = listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
-        ?: listCompleted.value.firstOrNull()
+        val first = listListening.value.maxByOrNull { it.lastListenTime ?: 0 }
+            ?: listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
+            ?: listCompleted.value.firstOrNull()
         first?.let { selected.value = it }
     }
 
