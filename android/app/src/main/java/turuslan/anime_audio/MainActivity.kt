@@ -28,6 +28,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -220,7 +221,6 @@ class RawApi(val url: String) {
     }
 }
 
-// TODO: sync writes to db, then db returns combined result
 suspend fun apiSyncTime(server: String, roots: List<DbMediaRoot>): Result<List<DbMediaRoot>> {
     val api = RawApi("http://$server/api")
     return Result.runCatching {
@@ -260,100 +260,108 @@ enum class PlayerState {
 }
 
 @Composable
-fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val mediaCache = MediaCache.get(context)
+fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean) -> Unit) =
+    key(playUid) {
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        val mediaCache = MediaCache.get(context)
 
-    val player = remember { ExoPlayer.Builder(context).build() }
-    val size = remember { mediaCache.getSize(playUid) }.collectAsState()
-    val initState = { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
-    val state = remember { mutableStateOf(initState()) }
-    val playerDuration = remember { mutableStateOf<Long?>(null) }
+        val player = remember { ExoPlayer.Builder(context).build() }
+        val size = remember { mediaCache.getSize(playUid) }.collectAsState()
+        val initState =
+            { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
+        val state = remember { mutableStateOf(initState()) }
+        val playerDuration = remember { mutableStateOf<Long?>(null) }
+        val onPause = rememberUpdatedState({ onPause(player.playbackState == Player.STATE_ENDED) })
 
-    DisposableEffect(Unit) {
-        val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(playing: Boolean) {
-                state.value = if (playing) PlayerState.Playing else PlayerState.Paused
-            }
+        DisposableEffect(Unit) {
+            val listener = object : Player.Listener {
+                override fun onIsPlayingChanged(playing: Boolean) {
+                    state.value = if (playing) PlayerState.Playing else PlayerState.Paused
+                    if (!playing) onPause()
+                }
 
-            override fun onPlaybackStateChanged(playbackState: Int) {
-                playerDuration.value =
-                    if (player.duration != C.TIME_UNSET) player.duration else null
-                // TODO: STATE_ENDED
-            }
-        }
-        player.addListener(listener)
-        onDispose {
-            player.removeListener(listener)
-            player.release()
-        }
-    }
-    LaunchedEffect(state.value) {
-        when (state.value) {
-            PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope) {
-                assert(state.value == PlayerState.CacheLoading)
-                state.value = initState()
-            }
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    playerDuration.value =
+                        if (player.duration != C.TIME_UNSET) player.duration else null
+                    if (player.playbackState == Player.STATE_ENDED) onPause()
+                }
 
-            PlayerState.CacheReady -> {
-                player.setMediaItem(mediaCache.mediaItem(playUid), playTime.value)
-                player.prepare()
-            }
-
-            else -> {}
-        }
-    }
-    LaunchedEffect(state.value == PlayerState.Playing) {
-        while (state.value == PlayerState.Playing) {
-            val time = player.currentPosition
-            playTime.value = time
-            val next = roundNext(time, 1000)
-            delay((next - time).milliseconds)
-        }
-    }
-
-    // TODO: progress bar, fill or border
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .let {
-                when (state.value) {
-                    PlayerState.CacheMiss, PlayerState.CacheLoading -> it.progress(
-                        Color(0xff_c0a0ff),
-                        size.value.first.toFloat() / size.value.second
-                    )
-
-                    PlayerState.CacheReady, PlayerState.Paused, PlayerState.Playing -> playerDuration.value?.let { duration ->
-                        it.progress(
-                            Color(0xff_ffa0a0),
-                            playTime.value.toFloat() / duration
-                        )
-                    } ?: it
+                fun onPause() {
+                    playTime.value = player.currentPosition
+                    onPause.value()
                 }
             }
-            .clickable {
-                when (state.value) {
-                    PlayerState.CacheMiss -> state.value = PlayerState.CacheLoading
-                    PlayerState.CacheReady, PlayerState.Paused -> player.play()
-                    PlayerState.Playing -> player.pause()
-                    else -> {}
-                }
-            }) {
-        Text(
+            player.addListener(listener)
+            onDispose {
+                player.removeListener(listener)
+                player.release()
+            }
+        }
+        LaunchedEffect(state.value) {
             when (state.value) {
-                PlayerState.CacheMiss -> "\uD83D\uDCE6"
-                PlayerState.CacheLoading -> "${100 * size.value.first / size.value.second}%"
-                PlayerState.CacheReady, PlayerState.Paused -> "▶\uFE0F"
-                PlayerState.Playing -> "⏸\uFE0F"
-            }, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
-        )
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(fmtTime(playTime.value), modifier = Modifier.weight(1f))
-            Text(playerDuration.value?.let { fmtTime(it) } ?: "??:??")
+                PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope) {
+                    assert(state.value == PlayerState.CacheLoading)
+                    state.value = initState()
+                }
+
+                PlayerState.CacheReady -> {
+                    player.setMediaItem(mediaCache.mediaItem(playUid), playTime.value)
+                    player.prepare()
+                }
+
+                else -> {}
+            }
+        }
+        LaunchedEffect(state.value == PlayerState.Playing) {
+            while (state.value == PlayerState.Playing) {
+                val time = player.currentPosition
+                playTime.value = time
+                val next = roundNext(time, 1000)
+                delay((next - time).milliseconds)
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .let {
+                    when (state.value) {
+                        PlayerState.CacheMiss, PlayerState.CacheLoading -> it.progress(
+                            Color(0xff_c0a0ff), size.value.first.toFloat() / size.value.second
+                        )
+
+                        PlayerState.CacheReady, PlayerState.Paused, PlayerState.Playing -> playerDuration.value?.let { duration ->
+                            it.progress(
+                                Color(0xff_ffa0a0), playTime.value.toFloat() / duration
+                            )
+                        } ?: it
+                    }
+                }
+                .clickable {
+                    when (state.value) {
+                        PlayerState.CacheMiss -> state.value = PlayerState.CacheLoading
+                        PlayerState.CacheReady, PlayerState.Paused -> player.play()
+                        PlayerState.Playing -> player.pause()
+                        else -> {}
+                    }
+                }) {
+            Text(
+                when (state.value) {
+                    PlayerState.CacheMiss -> "\uD83D\uDCE6"
+                    PlayerState.CacheLoading -> "${100 * size.value.first / size.value.second}%"
+                    PlayerState.CacheReady, PlayerState.Paused -> "▶\uFE0F"
+                    PlayerState.Playing -> "⏸\uFE0F"
+                }, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(fmtTime(playTime.value), modifier = Modifier.weight(1f))
+                Text(playerDuration.value?.let { fmtTime(it) } ?: "??:??")
+            }
         }
     }
-}
 
 @Composable
 fun UiHome(modifier: Modifier = Modifier) {
@@ -383,13 +391,16 @@ fun UiHome(modifier: Modifier = Modifier) {
     }
     LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
 
-    fun updateTime() {
-        // TODO
+    fun updateTime(end: Boolean) {
+        if (playTime.longValue == selected.value?.time) return
+        val timeNull = if (end) null else playTime.longValue
+        if (end) {
+        }
     }
 
     fun onHomeItemClick(item: HomeItem) {
         if (item.rootUid == selected.value?.rootUid) return
-        updateTime()
+        updateTime(false)
         selected.value = item
     }
 
@@ -435,7 +446,7 @@ fun UiHome(modifier: Modifier = Modifier) {
                     .padding(8.dp)
             ) {
                 Text(selected.stack.joinToString(" / ") { it.second })
-                UiPlayer(selected.playUid, playTime)
+                UiPlayer(selected.playUid, playTime) { updateTime(it) }
             }
         }
     }
