@@ -93,6 +93,17 @@ fun Modifier.borderTopBottom(color: Color, top: Boolean, bottom: Boolean) = this
     }
 }
 
+fun Modifier.progress(color: Color, f: Float) = this.drawWithContent {
+    drawContent()
+    val width = 8f
+    drawLine(
+        color = color,
+        start = Offset(0f, size.height),
+        end = Offset(f * size.width, size.height),
+        strokeWidth = width,
+    )
+}
+
 val json = Json.Default
 
 typealias Time = Long
@@ -306,6 +317,21 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .let {
+                when (state.value) {
+                    PlayerState.CacheMiss, PlayerState.CacheLoading -> it.progress(
+                        Color(0xff_c0a0ff),
+                        size.value.first.toFloat() / size.value.second
+                    )
+
+                    PlayerState.CacheReady, PlayerState.Paused, PlayerState.Playing -> playerDuration.value?.let { duration ->
+                        it.progress(
+                            Color(0xff_ffa0a0),
+                            playTime.value.toFloat() / duration
+                        )
+                    } ?: it
+                }
+            }
             .clickable {
                 when (state.value) {
                     PlayerState.CacheMiss -> state.value = PlayerState.CacheLoading
