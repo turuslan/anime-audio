@@ -273,7 +273,10 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>) = key(playUid) {
             }
         }
         player.addListener(listener)
-        onDispose { player.removeListener(listener) }
+        onDispose {
+            player.removeListener(listener)
+            player.release()
+        }
     }
     LaunchedEffect(state.value) {
         when (state.value) {
