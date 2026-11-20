@@ -46,11 +46,13 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import turuslan.anime_audio.ui.theme.AnimeAudioTheme
+import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 
 // https://github.com/androidx/androidx/pull/916
@@ -110,6 +112,10 @@ val json = Json.Default
 typealias Time = Long
 typealias Uid = String
 typealias Size = Long
+
+fun timeNow(): Time {
+    return Instant.now().toEpochMilli()
+}
 
 @Serializable
 data class MediaItem(
@@ -206,6 +212,10 @@ fun mediaItemByUid(uid: Uid): MediaItem {
     return find(itemsJson)!!
 }
 
+fun dbToMediaRoot(db: DbMediaRoot?, item: MediaItem): MediaRoot {
+    return MediaRoot(db?.lastItemUid, db?.lastItemTime, db?.lastListenTime, item)
+}
+
 @Serializable
 data class ApiRequest(val name: String, val args: List<JsonElement>)
 
@@ -232,10 +242,7 @@ suspend fun apiSyncTime(server: String, roots: List<DbMediaRoot>): Result<List<D
 
 fun getHomeItems(roots: List<DbMediaRoot>): List<HomeItem> {
     val roots = roots.associateBy { it.rootUid }
-    return itemsJson.map {
-        val root = roots[it.uid]
-        MediaRoot(root?.lastItemUid, root?.lastItemTime, root?.lastListenTime, it).home()
-    }
+    return itemsJson.map { dbToMediaRoot(roots[it.uid], it).home() }
 }
 
 @Composable
@@ -369,6 +376,7 @@ fun UiHome(modifier: Modifier = Modifier) {
     val server = "192.168.0.100:3001"
 
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val mediaCache = remember { MediaCache.get(context) }
 
     val scroll = rememberScrollState()
@@ -378,40 +386,51 @@ fun UiHome(modifier: Modifier = Modifier) {
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
     val listCompleted = remember { derivedStateOf { home.value.filter { it.completed } } }
 
-    val selected = remember { mutableStateOf<HomeItem?>(null) }
+    val rootUid = remember { mutableStateOf<Uid?>(null) }
+    val selected = remember { derivedStateOf { home.value.find { it.rootUid == rootUid.value } } }
     val playTime = remember { mutableLongStateOf(0) }
-    LaunchedEffect(home.value) {
-        selected.value?.let { root ->
-            home.value.find {
-                it.rootUid == root.rootUid && (it.lastListenTime ?: 0) > (root.lastListenTime ?: 0)
-            }?.let {
-                selected.value = it
-            }
-        }
-    }
+    val lastTimeWritten = remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
 
     fun updateTime(end: Boolean) {
-        if (playTime.longValue == selected.value?.time) return
+        val rootUid = rootUid.value!!
         val timeNull = if (end) null else playTime.longValue
-        if (end) {
+        if (lastTimeWritten.value == timeNull) return
+        lastTimeWritten.value = timeNull
+        val mediaRoot = dbToMediaRoot(
+            DbMediaRoot(rootUid, selected.value!!.playUid, timeNull, timeNow()),
+            itemsJson.find { it.uid == rootUid }!!
+        ).advance()
+        val dbRoot = DbMediaRoot(
+            rootUid,
+            mediaRoot.lastItemUid!!,
+            mediaRoot.lastItemTime,
+            mediaRoot.lastListenTime!!,
+        )
+        dbRoots.value = dbRoots.value.map {
+            if (it.rootUid == rootUid) {
+                dbRoot
+            } else {
+                it
+            }
         }
+        scope.launch { db.dao.updateTime(listOf(dbRoot)) }
     }
 
     fun onHomeItemClick(item: HomeItem) {
-        if (item.rootUid == selected.value?.rootUid) return
+        if (item.rootUid == rootUid.value) return
         updateTime(false)
-        selected.value = item
+        lastTimeWritten.value = item.time
+        rootUid.value = item.rootUid
     }
 
     LaunchedEffect(Unit) {
         mediaCache.server = server
     }
     LaunchedEffect(Unit) {
-        val roots1 = db.dao.mediaRoots()
-        dbRoots.value = roots1
+        dbRoots.value = db.dao.mediaRoots()
         apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
-            dbRoots.value = db.syncTimeMerge(roots1, roots2)
+            dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
         }
         selected.value?.let { selected ->
             dbRoots.value.find {
@@ -424,7 +443,7 @@ fun UiHome(modifier: Modifier = Modifier) {
         val first = listListening.value.maxByOrNull { it.lastListenTime ?: 0 }
             ?: listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
             ?: listCompleted.value.firstOrNull()
-        first?.let { selected.value = it }
+        first?.let { rootUid.value = it.rootUid }
     }
 
     Column(modifier = modifier) {
