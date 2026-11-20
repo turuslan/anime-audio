@@ -386,14 +386,21 @@ fun UiHome(modifier: Modifier = Modifier) {
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
     val listCompleted = remember { derivedStateOf { home.value.filter { it.completed } } }
 
+    val autoSelect = remember { mutableStateOf(true) }
     val rootUid = remember { mutableStateOf<Uid?>(null) }
     val selected = remember { derivedStateOf { home.value.find { it.rootUid == rootUid.value } } }
     val playTime = remember { mutableLongStateOf(0) }
     val lastTimeWritten = remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
 
+    fun setRoot(item: HomeItem) {
+        rootUid.value = item.rootUid
+        lastTimeWritten.value = item.time
+    }
+
     fun updateTime(end: Boolean) {
-        val rootUid = rootUid.value!!
+        autoSelect.value = false
+        val rootUid = rootUid.value ?: return
         val timeNull = if (end) null else playTime.longValue
         if (lastTimeWritten.value == timeNull) return
         lastTimeWritten.value = timeNull
@@ -420,8 +427,8 @@ fun UiHome(modifier: Modifier = Modifier) {
     fun onHomeItemClick(item: HomeItem) {
         if (item.rootUid == rootUid.value) return
         updateTime(false)
-        lastTimeWritten.value = item.time
-        rootUid.value = item.rootUid
+        autoSelect.value = false
+        setRoot(item)
     }
 
     LaunchedEffect(Unit) {
@@ -440,10 +447,11 @@ fun UiHome(modifier: Modifier = Modifier) {
         }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
+        if (!autoSelect.value) return@LaunchedEffect
         val first = listListening.value.maxByOrNull { it.lastListenTime ?: 0 }
             ?: listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
             ?: listCompleted.value.firstOrNull()
-        first?.let { rootUid.value = it.rootUid }
+        first?.let { setRoot(it) }
     }
 
     Column(modifier = modifier) {
