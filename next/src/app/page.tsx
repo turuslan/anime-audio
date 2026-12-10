@@ -61,12 +61,13 @@ export default function Home() {
     refTimeKey.current = key;
     return true;
   }
-  function updateTime() {
+  function updateTime(ended: boolean | null = null) {
     const audio = refAudio.current!;
     if (audio === null) return;
+    ended ??= audio.ended;
     if (playUid === null) return;
     const timeAudio = Math.floor(audio.currentTime * 1000);
-    const timeNull = audio.ended ? null : timeAudio;
+    const timeNull = ended ? null : timeAudio;
     if (!shouldUpdateTime(playUid!, timeNull)) return;
     api.updateTime(rootUid!, playUid!, timeNull);
     let selected2: HomeItem = {
@@ -74,7 +75,7 @@ export default function Home() {
       time: timeAudio,
       lastListenTime: Date.now(),
     };
-    if (audio.ended && root !== null) {
+    if (ended && root !== null) {
       if (root.item.uid !== rootUid) throw new Error();
       const root2 = mediaRootAdvance({ ...root, lastItemTime: null });
       selected2 = mediaRootHome(root2);
@@ -109,6 +110,10 @@ export default function Home() {
 
   function onBottomTitleClick() {
     setState((state) => ({ ...state, showRoot: !state.showRoot }));
+  }
+
+  function onNextClick() {
+    updateTime(true);
   }
 
   function uiList(label: string, list: HomeItem[]) {
@@ -152,6 +157,9 @@ export default function Home() {
           )}
           <div className={styles.bottomTitle} onClick={onBottomTitleClick}>
             {state.selected.stack.map((x) => x.name).join(" / ")}
+          </div>
+          <div>
+            <button onClick={onNextClick}>next</button>
           </div>
           <audio
             key={playUid}
