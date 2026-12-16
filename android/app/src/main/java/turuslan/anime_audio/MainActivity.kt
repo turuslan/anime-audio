@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.MediaSession
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -281,6 +282,10 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
         val playerDuration = remember { mutableStateOf<Long?>(null) }
         val onPause = rememberUpdatedState({ onPause(player.playbackState == Player.STATE_ENDED) })
 
+        DisposableEffect(Unit) {
+            val mediaSession = MediaSession.Builder(context, player).build()
+            onDispose { mediaSession.release() }
+        }
         DisposableEffect(Unit) {
             val listener = object : Player.Listener {
                 override fun onIsPlayingChanged(playing: Boolean) {
