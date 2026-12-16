@@ -483,7 +483,7 @@ fun UiHome(modifier: Modifier = Modifier) {
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
         if (!autoSelect.value) return@LaunchedEffect
         val first = listListening.value.maxByOrNull { it.lastListenTime ?: 0 }
-            ?: listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
+            ?: listNew.value.firstOrNull()
             ?: listCompleted.value.firstOrNull()
         first?.let { setRoot(it) }
     }
