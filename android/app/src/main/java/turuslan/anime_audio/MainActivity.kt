@@ -272,7 +272,12 @@ enum class PlayerState {
 
 // TODO: MutableState for duration or ended
 @Composable
-fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean) -> Unit) =
+fun UiPlayer(
+    playUid: Uid,
+    playTime: MutableState<Time>,
+    autoPlay: Boolean,
+    onPause: (end: Boolean) -> Unit
+) =
     key(playUid) {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
@@ -284,7 +289,11 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
             { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
         val state = remember { mutableStateOf(initState()) }
         val playerDuration = remember { mutableStateOf<Long?>(null) }
-        val onPause = rememberUpdatedState { onPause(player.playbackState == Player.STATE_ENDED) }
+        val onPause = rememberUpdatedState {
+            if (playerDuration.value != null) {
+                onPause(player.playbackState == Player.STATE_ENDED)
+            }
+        }
 
         DisposableEffect(Unit) {
             val mediaSession = MediaSession.Builder(context, player).build()
@@ -325,6 +334,9 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
                 }
 
                 PlayerState.CacheReady -> {
+                    if (autoPlay) {
+                        player.playWhenReady = true
+                    }
                     player.setMediaItem(mediaCache.mediaItem(playUid), playTime.value)
                     player.prepare()
                 }
@@ -338,6 +350,11 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
                 playTime.value = time
                 val next = roundNext(time, 1000)
                 delay((next - time).milliseconds)
+            }
+        }
+        LaunchedEffect(Unit) {
+            if (autoPlay && state.value == PlayerState.CacheMiss) {
+                state.value = PlayerState.CacheLoading
             }
         }
 
@@ -402,11 +419,13 @@ fun UiHome(modifier: Modifier = Modifier) {
     val rootUid = remember { mutableStateOf<Uid?>(null) }
     val selected = remember { derivedStateOf { home.value.find { it.rootUid == rootUid.value } } }
     val playTime = remember { mutableLongStateOf(0) }
+    val autoPlay = remember { mutableStateOf(false) }
     val lastTimeWritten = remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
 
     fun setRoot(item: HomeItem) {
         rootUid.value = item.rootUid
+        autoPlay.value = false
         lastTimeWritten.value = item.time
     }
 
@@ -420,6 +439,9 @@ fun UiHome(modifier: Modifier = Modifier) {
             DbMediaRoot(rootUid, selected.value!!.playUid, timeNull, timeNow()),
             itemsJson.find { it.uid == rootUid }!!
         ).advance()
+        if (mediaRoot.lastItemUid != selected.value!!.playUid) {
+            autoPlay.value = true
+        }
         val dbRoot = DbMediaRoot(
             rootUid,
             mediaRoot.lastItemUid!!,
@@ -491,7 +513,7 @@ fun UiHome(modifier: Modifier = Modifier) {
                     .padding(8.dp)
             ) {
                 Text(selected.stack.joinToString(" / ") { it.second })
-                UiPlayer(selected.playUid, playTime) { updateTime(it) }
+                UiPlayer(selected.playUid, playTime, autoPlay.value) { updateTime(it) }
             }
         }
     }
