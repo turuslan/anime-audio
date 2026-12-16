@@ -421,20 +421,20 @@ fun UiHome(modifier: Modifier = Modifier) {
     val playTime = remember { mutableLongStateOf(0) }
     val autoPlay = remember { mutableStateOf(false) }
     val lastTimeWritten = remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(selected.value?.playUid) { selected.value?.let { playTime.longValue = it.time } }
 
     fun setRoot(item: HomeItem) {
         rootUid.value = item.rootUid
+        playTime.longValue = item.time
         autoPlay.value = false
         lastTimeWritten.value = item.time
     }
 
     fun updateTime(end: Boolean) {
-        autoSelect.value = false
         val rootUid = rootUid.value ?: return
         val timeNull = if (end) null else playTime.longValue
         if (lastTimeWritten.value == timeNull) return
         lastTimeWritten.value = timeNull
+        autoSelect.value = false
         val mediaRoot = dbToMediaRoot(
             DbMediaRoot(rootUid, selected.value!!.playUid, timeNull, timeNow()),
             itemsJson.find { it.uid == rootUid }!!
