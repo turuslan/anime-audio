@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -47,6 +48,7 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -55,6 +57,7 @@ import kotlinx.serialization.json.encodeToJsonElement
 import turuslan.anime_audio.ui.theme.AnimeAudioTheme
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 // https://github.com/androidx/androidx/pull/916
 @Composable
@@ -267,6 +270,7 @@ enum class PlayerState {
     CacheMiss, CacheLoading, CacheReady, Playing, Paused,
 }
 
+// TODO: MutableState for duration or ended
 @Composable
 fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean) -> Unit) =
     key(playUid) {
@@ -280,7 +284,7 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
             { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
         val state = remember { mutableStateOf(initState()) }
         val playerDuration = remember { mutableStateOf<Long?>(null) }
-        val onPause = rememberUpdatedState({ onPause(player.playbackState == Player.STATE_ENDED) })
+        val onPause = rememberUpdatedState { onPause(player.playbackState == Player.STATE_ENDED) }
 
         DisposableEffect(Unit) {
             val mediaSession = MediaSession.Builder(context, player).build()
@@ -457,6 +461,12 @@ fun UiHome(modifier: Modifier = Modifier) {
             ?: listListening.value.firstOrNull() ?: listNew.value.firstOrNull()
             ?: listCompleted.value.firstOrNull()
         first?.let { setRoot(it) }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { playTime.longValue }.conflate().collect {
+            updateTime(false)
+            delay(20.seconds)
+        }
     }
 
     Column(modifier = modifier) {
