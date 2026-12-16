@@ -319,6 +319,9 @@ fun UiPlayer(playUid: Uid, playTime: MutableState<Time>, onPause: (end: Boolean)
                 PlayerState.CacheLoading -> mediaCache.loadNow(playUid, scope) {
                     assert(state.value == PlayerState.CacheLoading)
                     state.value = initState()
+                    if (state.value == PlayerState.CacheReady) {
+                        player.playWhenReady = true
+                    }
                 }
 
                 PlayerState.CacheReady -> {
