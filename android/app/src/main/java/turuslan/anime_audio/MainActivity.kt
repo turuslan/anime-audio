@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Scaffold
@@ -550,6 +552,7 @@ fun UiHome(modifier: Modifier = Modifier) {
     val userSelected = remember { mutableStateOf(false) }
     val userInteracted = remember { mutableStateOf(false) }
     val selected = remember { mutableStateOf<HomeItem?>(null) }
+    val syncing = remember { mutableStateOf(true) }
 
     fun onHomeItemClick(item: HomeItem) {
         userSelected.value = true
@@ -561,8 +564,12 @@ fun UiHome(modifier: Modifier = Modifier) {
     }
     LaunchedEffect(Unit) {
         dbRoots.value = db.dao.mediaRoots()
-        apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
-            dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
+        snapshotFlow { syncing.value }.collect {
+            if (!syncing.value) return@collect
+            apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
+                dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
+            }
+            syncing.value = false
         }
     }
     LaunchedEffect(home.value) {
@@ -589,6 +596,13 @@ fun UiHome(modifier: Modifier = Modifier) {
                 .verticalScroll(scroll)
                 .padding(8.dp)
         ) {
+            Column(Modifier.padding(bottom = 16.dp)) {
+                Button(
+                    onClick = { syncing.value = true },
+                    enabled = !syncing.value,
+                    shape = RoundedCornerShape(1.dp),
+                ) { Text("Sync") }
+            }
             UiHomeList("listening", listListening) { onHomeItemClick(it) }
             UiHomeList("new", listNew) { onHomeItemClick(it) }
             UiHomeList("completed", listCompleted) { onHomeItemClick(it) }
