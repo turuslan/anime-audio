@@ -21,6 +21,7 @@ import kotlin.io.path.createParentDirectories
 import kotlin.io.path.div
 
 typealias SizeAndTotal = Pair<Size, Size>
+typealias OnRemaining = (Int) -> Unit
 
 fun sizeReady(size: SizeAndTotal) = size.first == size.second
 
@@ -30,6 +31,8 @@ class MediaCache(val context: Context) {
     private val sizeCache = mutableMapOf<Uid, MutableStateFlow<SizeAndTotal>>()
     private var loading: Pair<Uid, Job>? = null
     var server: String? = null
+    private val preloads = mutableMapOf<Uid, Pair<MutableList<Uid>, OnRemaining>>()
+    private val preloadScope = CoroutineScope(Dispatchers.IO)
 
     fun getSize(uid: Uid): MutableStateFlow<SizeAndTotal> {
         return sizeCache.getOrPut(uid) {
@@ -61,6 +64,10 @@ class MediaCache(val context: Context) {
         }
         val state = getSize(uid)
         if (sizeReady(state.value)) {
+            scope.launch {
+                after()
+                schedulePreload()
+            }
             return
         }
         assert(state.value.first <= state.value.second)
@@ -77,8 +84,38 @@ class MediaCache(val context: Context) {
         loading = Pair(uid, scope.launch {
             last?.let { withContext(NonCancellable) { it.join() } }
             withContext(Dispatchers.IO) { asyncLoad(uid) }
+            loading = null
             after()
+            schedulePreload()
         })
+    }
+
+    fun ready(uid: Uid): Boolean {
+        return sizeReady(getSize(uid).value)
+    }
+
+    fun preload(rootUid: Uid, uids: List<Uid>, onRemaining: OnRemaining) {
+        val uids = uids.filter { !ready(it) }.toMutableList()
+        onRemaining(uids.size)
+        // TODO: cancel existing
+        preloads[rootUid] = Pair(uids, onRemaining)
+        schedulePreload()
+    }
+
+    fun dontPreload(rootUid: Uid) {
+        // TODO: cancel existing
+        preloads.remove(rootUid)
+        schedulePreload()
+    }
+
+    private fun schedulePreload() {
+        if (loading != null) return
+        preloads.values.removeIf { (uids, onRemaining) ->
+            uids.removeIf { ready(it) }
+            onRemaining(uids.size)
+            uids.isEmpty()
+        }
+        preloads.values.firstOrNull()?.first?.first()?.let { loadNow(it, preloadScope) {} }
     }
 
     private suspend fun asyncLoad(uid: Uid) {

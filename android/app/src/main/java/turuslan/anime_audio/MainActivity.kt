@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -36,6 +39,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.C
@@ -48,6 +52,8 @@ import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -284,6 +290,7 @@ enum class PlayerState {
     CacheMiss, CacheLoading, CacheReady, Playing, Paused,
 }
 
+// TODO: fix ui during/after preloaded current episode
 @Composable
 fun UiPlayer(
     playUid: Uid,
@@ -423,10 +430,17 @@ fun UiHomeRoot(
     onChange: (DbMediaRoot, HomeItem) -> Unit
 ) =
     key(selected.rootUid) {
+        val context = LocalContext.current
+        val mediaCache = MediaCache.get(context)
+
+        val playUid = rememberUpdatedState(selected.playUid)
         val playTime = rememberKeyState(selected.playUid) { selected.time }
         val playEnded = rememberKeyState(selected.playUid) { false }
         val autoPlay = remember { mutableStateOf(false) }
         val lastTimeWritten = rememberKeyState<Time?>(selected.playUid) { selected.time }
+        val preloadChecked = remember { mutableStateOf(false) }
+        val preloadedAll = remember { mutableStateOf(false) }
+        val preloadRemaining = remember { mutableStateOf<Int?>(null) }
 
         val updateTime = rememberUpdatedState {
             val timeNull = if (playEnded.value) null else playTime.value
@@ -458,6 +472,35 @@ fun UiHomeRoot(
         DisposableEffect(Unit) {
             onDispose { updateTime.value() }
         }
+        LaunchedEffect(Unit) {
+            snapshotFlow { preloadChecked.value }
+                .takeWhile { !preloadedAll.value }
+                .distinctUntilChanged()
+                .collect { preload ->
+                    if (preload) {
+                        val mediaItem = itemsJson.find { it.uid == selected.rootUid }!!
+                        val uids =
+                            mediaItem.sequence().map { it.last().uid }
+                                .dropWhile { it != playUid.value }
+                                .toList()
+                        if (uids.isEmpty()) {
+                            preloadedAll.value = true
+                        }
+                        mediaCache.preload(selected.rootUid, uids) {
+                            preloadRemaining.value = it
+                            if (it == 0) {
+                                preloadedAll.value = true
+                            }
+                        }
+                    } else {
+                        preloadRemaining.value = null
+                        mediaCache.dontPreload(selected.rootUid)
+                    }
+                }
+        }
+        DisposableEffect(Unit) {
+            onDispose { mediaCache.dontPreload(selected.rootUid) }
+        }
 
         Column(
             modifier = Modifier
@@ -466,6 +509,15 @@ fun UiHomeRoot(
                 .padding(8.dp)
         ) {
             Text(selected.stack.joinToString(" / ") { it.second })
+            if (!preloadedAll.value) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+                        Checkbox(preloadChecked.value, { preloadChecked.value = it })
+                    }
+                    Text("Preload")
+                    preloadRemaining.value?.let { Text(", $it remaining") }
+                }
+            }
             UiPlayer(
                 selected.playUid,
                 playTime,
