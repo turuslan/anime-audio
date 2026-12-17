@@ -24,7 +24,6 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -65,6 +64,21 @@ fun <T> StateFlow<T>.collectAsStateFix(): State<T> {
     val state = remember { mutableStateOf(value) }
     @SuppressLint("RememberReturnType") remember(this) { state.value = value }
     LaunchedEffect(this) { collect { state.value = it } }
+    return state
+}
+
+@Composable
+fun SyncEffect(vararg keys: Any?, f: () -> Unit) {
+    remember(*keys) {
+        f()
+        null
+    }
+}
+
+@Composable
+fun <T> rememberKeyState(key: Any?, f: () -> T): MutableState<T> {
+    val state = remember { mutableStateOf(f()) }
+    SyncEffect(key) { state.value = f() }
     return state
 }
 
@@ -270,13 +284,14 @@ enum class PlayerState {
     CacheMiss, CacheLoading, CacheReady, Playing, Paused,
 }
 
-// TODO: MutableState for duration or ended
 @Composable
 fun UiPlayer(
     playUid: Uid,
     playTime: MutableState<Time>,
+    playEnded: MutableState<Boolean>,
     autoPlay: Boolean,
-    onPause: (end: Boolean) -> Unit
+    onUserInteract: () -> Unit,
+    onPauseArg: () -> Unit
 ) =
     key(playUid) {
         val context = LocalContext.current
@@ -289,11 +304,7 @@ fun UiPlayer(
             { if (sizeReady(size.value)) PlayerState.CacheReady else PlayerState.CacheMiss }
         val state = remember { mutableStateOf(initState()) }
         val playerDuration = remember { mutableStateOf<Long?>(null) }
-        val onPause = rememberUpdatedState {
-            if (playerDuration.value != null) {
-                onPause(player.playbackState == Player.STATE_ENDED)
-            }
-        }
+        val onPause = rememberUpdatedState(onPauseArg)
 
         DisposableEffect(Unit) {
             val mediaSession = MediaSession.Builder(context, player).build()
@@ -303,13 +314,17 @@ fun UiPlayer(
             val listener = object : Player.Listener {
                 override fun onIsPlayingChanged(playing: Boolean) {
                     state.value = if (playing) PlayerState.Playing else PlayerState.Paused
-                    if (!playing) onPause()
+                    if (!playing) this.onPause()
                 }
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     playerDuration.value =
                         if (player.duration != C.TIME_UNSET) player.duration else null
-                    if (player.playbackState == Player.STATE_ENDED) onPause()
+
+                    if (playerDuration.value != null && player.playbackState == Player.STATE_ENDED) {
+                        playEnded.value = true
+                        this.onPause()
+                    }
                 }
 
                 fun onPause() {
@@ -375,6 +390,8 @@ fun UiPlayer(
                     }
                 }
                 .clickable {
+                    // TODO: actual "play", not "loading"
+                    onUserInteract()
                     when (state.value) {
                         PlayerState.CacheMiss -> state.value = PlayerState.CacheLoading
                         PlayerState.CacheReady, PlayerState.Paused -> player.play()
@@ -400,6 +417,66 @@ fun UiPlayer(
     }
 
 @Composable
+fun UiHomeRoot(
+    selected: HomeItem,
+    onUserInteract: () -> Unit,
+    onChange: (DbMediaRoot, HomeItem) -> Unit
+) =
+    key(selected.rootUid) {
+        val playTime = rememberKeyState(selected.playUid) { selected.time }
+        val playEnded = rememberKeyState(selected.playUid) { false }
+        val autoPlay = remember { mutableStateOf(false) }
+        val lastTimeWritten = rememberKeyState<Time?>(selected.playUid) { selected.time }
+
+        val updateTime = rememberUpdatedState {
+            val timeNull = if (playEnded.value) null else playTime.value
+            if (lastTimeWritten.value == timeNull) return@rememberUpdatedState
+            lastTimeWritten.value = timeNull
+            val mediaRoot = dbToMediaRoot(
+                DbMediaRoot(selected.rootUid, selected.playUid, timeNull, timeNow()),
+                itemsJson.find { it.uid == selected.rootUid }!!
+            ).advance()
+            if (mediaRoot.lastItemUid != selected.playUid) {
+                autoPlay.value = true
+            }
+            onChange(
+                DbMediaRoot(
+                    selected.rootUid,
+                    mediaRoot.lastItemUid!!,
+                    mediaRoot.lastItemTime,
+                    mediaRoot.lastListenTime!!,
+                ),
+                mediaRoot.home(),
+            )
+        }
+        LaunchedEffect(Unit) {
+            snapshotFlow { playTime.value }.conflate().collect {
+                updateTime.value()
+                delay(20.seconds)
+            }
+        }
+        DisposableEffect(Unit) {
+            onDispose { updateTime.value() }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .borderTopBottom(Color(0xff000000), true, false)
+                .padding(8.dp)
+        ) {
+            Text(selected.stack.joinToString(" / ") { it.second })
+            UiPlayer(
+                selected.playUid,
+                playTime,
+                playEnded,
+                autoPlay.value,
+                onUserInteract,
+            ) { updateTime.value() }
+        }
+    }
+
+@Composable
 fun UiHome(modifier: Modifier = Modifier) {
     // TODO
     val server = "192.168.0.100:3001"
@@ -415,54 +492,13 @@ fun UiHome(modifier: Modifier = Modifier) {
     val listNew = remember { derivedStateOf { home.value.filter { it.new() } } }
     val listCompleted = remember { derivedStateOf { home.value.filter { it.completed } } }
 
-    val autoSelect = remember { mutableStateOf(true) }
-    val rootUid = remember { mutableStateOf<Uid?>(null) }
-    val selected = remember { derivedStateOf { home.value.find { it.rootUid == rootUid.value } } }
-    val playTime = remember { mutableLongStateOf(0) }
-    val autoPlay = remember { mutableStateOf(false) }
-    val lastTimeWritten = remember { mutableStateOf<Long?>(null) }
-
-    fun setRoot(item: HomeItem) {
-        rootUid.value = item.rootUid
-        playTime.longValue = item.time
-        autoPlay.value = false
-        lastTimeWritten.value = item.time
-    }
-
-    fun updateTime(end: Boolean) {
-        val rootUid = rootUid.value ?: return
-        val timeNull = if (end) null else playTime.longValue
-        if (lastTimeWritten.value == timeNull) return
-        lastTimeWritten.value = timeNull
-        autoSelect.value = false
-        val mediaRoot = dbToMediaRoot(
-            DbMediaRoot(rootUid, selected.value!!.playUid, timeNull, timeNow()),
-            itemsJson.find { it.uid == rootUid }!!
-        ).advance()
-        if (mediaRoot.lastItemUid != selected.value!!.playUid) {
-            autoPlay.value = true
-        }
-        val dbRoot = DbMediaRoot(
-            rootUid,
-            mediaRoot.lastItemUid!!,
-            mediaRoot.lastItemTime,
-            mediaRoot.lastListenTime!!,
-        )
-        dbRoots.value = dbRoots.value.map {
-            if (it.rootUid == rootUid) {
-                dbRoot
-            } else {
-                it
-            }
-        }
-        scope.launch { db.dao.updateTime(listOf(dbRoot)) }
-    }
+    val userSelected = remember { mutableStateOf(false) }
+    val userInteracted = remember { mutableStateOf(false) }
+    val selected = remember { mutableStateOf<HomeItem?>(null) }
 
     fun onHomeItemClick(item: HomeItem) {
-        if (item.rootUid == rootUid.value) return
-        updateTime(false)
-        autoSelect.value = false
-        setRoot(item)
+        userSelected.value = true
+        selected.value = item
     }
 
     LaunchedEffect(Unit) {
@@ -473,25 +509,22 @@ fun UiHome(modifier: Modifier = Modifier) {
         apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
             dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
         }
+    }
+    LaunchedEffect(home.value) {
+        if (userInteracted.value) return@LaunchedEffect
         selected.value?.let { selected ->
-            dbRoots.value.find {
-                it.rootUid == selected.rootUid && it.lastItemUid == selected.playUid && it.lastListenTime > (selected.lastListenTime
-                    ?: 0)
-            }?.lastItemTime?.let { playTime.longValue = it }
-        }
+            home.value.find {
+                it.rootUid == selected.rootUid
+                        && (it.lastListenTime ?: 0) > (selected.lastListenTime ?: 0)
+            }
+        }?.let { selected.value = it }
     }
     LaunchedEffect(listListening.value, listNew.value, listCompleted.value) {
-        if (!autoSelect.value) return@LaunchedEffect
+        if (userSelected.value) return@LaunchedEffect
         val first = listListening.value.maxByOrNull { it.lastListenTime ?: 0 }
             ?: listNew.value.firstOrNull()
             ?: listCompleted.value.firstOrNull()
-        first?.let { setRoot(it) }
-    }
-    LaunchedEffect(Unit) {
-        snapshotFlow { playTime.longValue }.conflate().collect {
-            updateTime(false)
-            delay(20.seconds)
-        }
+        first?.let { selected.value = it }
     }
 
     Column(modifier = modifier) {
@@ -505,16 +538,35 @@ fun UiHome(modifier: Modifier = Modifier) {
             UiHomeList("new", listNew) { onHomeItemClick(it) }
             UiHomeList("completed", listCompleted) { onHomeItemClick(it) }
         }
-        selected.value?.let { selected ->
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .borderTopBottom(Color(0xff000000), true, false)
-                    .padding(8.dp)
-            ) {
-                Text(selected.stack.joinToString(" / ") { it.second })
-                UiPlayer(selected.playUid, playTime, autoPlay.value) { updateTime(it) }
-            }
+        selected.value?.let { selected2 ->
+            // TODO: update dbRoots on first "play", move "new"/"completed" to "listening"
+            UiHomeRoot(
+                selected2,
+                onUserInteract = {
+                    userSelected.value = true
+                    userInteracted.value = true
+                },
+                onChange = { dbRoot, home ->
+                    scope.launch { db.dao.updateTime(listOf(dbRoot)) }
+                    dbRoots.value.indexOfFirst { it.rootUid == dbRoot.rootUid }.let { i ->
+                        if (i == -1) {
+                            dbRoots.value += listOf(dbRoot)
+                        } else {
+                            val dbRoot1 = dbRoots.value[i]
+                            if (dbRoot.lastItemTime == null || dbRoot1.lastItemUid != dbRoot.lastItemUid) {
+                                dbRoots.value = dbRoots.value.toMutableList().also {
+                                    it[i] = dbRoot
+                                }
+                            }
+                        }
+                    }
+                    if (dbRoot.lastItemTime == null) {
+                        selected.value = null
+                    } else if (dbRoot.lastItemUid != selected2.playUid) {
+                        selected.value = home
+                    }
+                }
+            )
         }
     }
 }
