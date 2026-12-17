@@ -10,6 +10,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
 
+const val serverKey = "server"
 
 @Entity
 data class DbMediaRoot(
@@ -19,8 +20,20 @@ data class DbMediaRoot(
     val lastListenTime: Time,
 )
 
+@Entity
+data class DbKv(
+    @PrimaryKey val key: String,
+    val value: String,
+)
+
 @Dao
 interface DbDao {
+    @Query("""SELECT value FROM DbKv WHERE `key` = :key""")
+    suspend fun kvGet(key: String): String?
+
+    @Upsert
+    suspend fun kvSet(kv: DbKv)
+
     @Query("""SELECT * FROM DbMediaRoot""")
     suspend fun mediaRoots(): List<DbMediaRoot>
 
@@ -34,6 +47,7 @@ interface DbDao {
 @Database(
     entities = [
         DbMediaRoot::class,
+        DbKv::class,
     ],
     version = 1,
 )
@@ -41,7 +55,7 @@ abstract class DbRoom : RoomDatabase() {
     abstract fun dao(): DbDao
 }
 
-class Db constructor(context: Context) {
+class Db(context: Context) {
     private val room = Room.databaseBuilder(context, DbRoom::class.java, "db").build()
     val dao = room.dao()
 

@@ -20,6 +20,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -535,9 +536,6 @@ fun UiHomeRoot(
 
 @Composable
 fun UiHome(modifier: Modifier = Modifier) {
-    // TODO
-    val server = "192.168.0.100:3001"
-
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val mediaCache = remember { MediaCache.get(context) }
@@ -553,6 +551,8 @@ fun UiHome(modifier: Modifier = Modifier) {
     val userInteracted = remember { mutableStateOf(false) }
     val selected = remember { mutableStateOf<HomeItem?>(null) }
     val syncing = remember { mutableStateOf(true) }
+    val dbServer = remember { mutableStateOf<String?>(null) }
+    val server = remember { mutableStateOf<String?>(null) }
 
     fun onHomeItemClick(item: HomeItem) {
         userSelected.value = true
@@ -560,14 +560,22 @@ fun UiHome(modifier: Modifier = Modifier) {
     }
 
     LaunchedEffect(Unit) {
-        mediaCache.server = server
+        dbServer.value = db.dao.kvGet(serverKey) ?: "192.168.0.100:3001"
+        server.value = dbServer.value
+        snapshotFlow { server.value }.collect { mediaCache.server = it }
     }
     LaunchedEffect(Unit) {
         dbRoots.value = db.dao.mediaRoots()
         snapshotFlow { syncing.value }.collect {
             if (!syncing.value) return@collect
-            apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
-                dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
+            server.value?.let { server ->
+                apiSyncTime(server, dbRoots.value).getOrNull()?.let { roots2 ->
+                    dbRoots.value = db.syncTimeMerge(dbRoots.value, roots2)
+                    if (dbServer.value != server) {
+                        dbServer.value = server
+                        db.dao.kvSet(DbKv(serverKey, server))
+                    }
+                }
             }
             syncing.value = false
         }
@@ -596,7 +604,15 @@ fun UiHome(modifier: Modifier = Modifier) {
                 .verticalScroll(scroll)
                 .padding(8.dp)
         ) {
-            Column(Modifier.padding(bottom = 16.dp)) {
+            Row(Modifier.padding(bottom = 16.dp)) {
+                TextField(
+                    server.value ?: "",
+                    onValueChange = { server.value = it },
+                    enabled = dbServer.value != null && !syncing.value,
+                    singleLine = true,
+                    suffix = { if (server.value != dbServer.value) Text("*") },
+                    modifier = Modifier.weight(1f),
+                )
                 Button(
                     onClick = { syncing.value = true },
                     enabled = !syncing.value,
