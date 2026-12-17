@@ -463,6 +463,9 @@ fun UiHomeRoot(
                 mediaRoot.home(),
             )
         }
+        LaunchedEffect(selected.time) {
+            playTime.value = selected.time
+        }
         LaunchedEffect(Unit) {
             snapshotFlow { playTime.value }.conflate().collect {
                 updateTime.value()
